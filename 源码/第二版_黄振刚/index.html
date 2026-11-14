@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI海报工坊</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>AI 海报工坊</h1>
+    <p class="subtitle">输入活动要点 → 生成海报文案与画面描述 → 程序化示例图库出图 → 可换风格 / 换画幅 / 导出 PNG</p>
+    <nav class="tabs">
+      <button class="tab active" data-tab="workshop">海报工坊</button>
+      <button class="tab" data-tab="tests">测试对照表</button>
+      <button class="tab" data-tab="channels">渠道登记表</button>
+      <button class="tab" data-tab="help">使用说明</button>
+    </nav>
+  </header>
+
+  <!-- ============ 标签页 1：海报工坊 ============ -->
+  <section id="tab-workshop" class="tab-page active">
+    <main>
+      <!-- 左：输入区 -->
+      <section class="panel">
+        <h2>第一步：输入活动要点</h2>
+        <label>活动主题（必填，30 字以内）</label>
+        <input type="text" id="theme" placeholder="例如：摄影社秋季招新">
+
+        <label>时间</label>
+        <input type="text" id="time" placeholder="例如：10月15日 18:30（可留空）">
+
+        <label>地点</label>
+        <input type="text" id="place" placeholder="例如：学生活动中心301（可留空）">
+
+        <label>标语（选填）</label>
+        <input type="text" id="slogan" placeholder="例如：用镜头记录青春">
+
+        <label>选择模板</label>
+        <select id="tpl">
+          <option value="招新">社团招新（活力橙）</option>
+          <option value="讲座">学术讲座（沉静蓝）</option>
+          <option value="比赛">比赛宣传（热血红）</option>
+        </select>
+
+        <label>艺术风格（生成后也可一键切换）</label>
+        <select id="style">
+          <option value="bass">极简几何（索尔·巴斯）</option>
+          <option value="moss">负空间双关（Olly Moss）</option>
+          <option value="eng">几何未来（Kilian Eng）</option>
+          <option value="mucha">新艺术（穆夏）</option>
+          <option value="watercolor">文艺水彩</option>
+          <option value="guochao">国潮</option>
+        </select>
+
+        <label>画幅比例</label>
+        <select id="ratio">
+          <option value="9x16">9:16 竖版海报</option>
+          <option value="3x4">3:4 小红书配图</option>
+          <option value="1x1" selected>1:1 方形</option>
+          <option value="16x9">16:9 文章配图</option>
+          <option value="21x9">21:9 公众号封面</option>
+        </select>
+
+        <button id="btn">生成海报方案</button>
+        <p id="error" class="error"></p>
+        <p id="warn" class="warn"></p>
+      </section>
+
+      <!-- 右：结果区 -->
+      <section class="panel">
+        <h2>第二步：查看生成结果（可编辑）</h2>
+        <div id="result">
+          <p class="placeholder">← 填写左侧要点后点击「生成海报方案」</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- 历史记录 -->
+    <section class="panel history">
+      <h2>历史回看（保存在本机浏览器，重启后仍在）
+        <button id="clearHistory" class="small-btn danger">清空历史</button>
+      </h2>
+      <div id="historyList"><p class="placeholder">暂无记录</p></div>
+    </section>
+  </section>
+
+  <!-- ============ 标签页 2：测试对照表 ============ -->
+  <section id="tab-tests" class="tab-page">
+    <section class="panel wide">
+      <h2>测试对照表（输入要点 → 文案覆盖 → 图匹配）</h2>
+      <p class="note">点「载入」自动填充左侧表单并跳回「海报工坊」，按第 5 节步骤执行即可复现。</p>
+      <table id="testTable"></table>
+    </section>
+  </section>
+
+  <!-- ============ 标签页 3：渠道登记表 ============ -->
+  <section id="tab-channels" class="tab-page">
+    <section class="panel wide">
+      <h2>生图渠道登记表</h2>
+      <p class="note">密钥只放本机环境变量，不进仓库、不进截图、不写进报告。</p>
+      <table class="registry">
+        <thead>
+          <tr><th>渠道名称</th><th>是否免费</th><th>是否可用</th><th>密钥存放方式</th><th>当前状态</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>程序化示例图库（本地 SVG）</td><td>免费</td><td>可用</td><td>无需密钥</td>
+            <td><b>当前使用</b>——临时假实现，页面已注明「非 AI 实时生成」</td>
+          </tr>
+          <tr>
+            <td>百度智能云·文心一格</td><td>有免费额度</td><td>未申请</td><td>本机环境变量</td><td>待申请</td>
+          </tr>
+          <tr>
+            <td>阿里云·通义万相</td><td>有免费额度</td><td>未申请</td><td>本机环境变量</td><td>备选</td>
+          </tr>
+          <tr>
+            <td>本地 Stable Diffusion</td><td>免费</td><td>未部署</td><td>无需密钥</td><td>观望（对电脑显卡要求高）</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </section>
+
+  <!-- ============ 标签页 4：使用说明 ============ -->
+  <section id="tab-help" class="tab-page">
+    <section class="panel wide">
+      <h2>使用说明与首次运行自检</h2>
+      <h3>如何启动</h3>
+      <p>双击 <code>index.html</code> 用浏览器（Chrome / Edge）打开即可。无需安装任何东西，离线可用。</p>
+      <h3>首次运行自检（跟做 5 步）</h3>
+      <ol>
+        <li>打开页面，默认在「海报工坊」，左侧是输入区，右侧是结果区，底部是「历史回看」。</li>
+        <li>什么都不填直接点「生成海报方案」→ 应看到红色报错「失败：活动主题不能为空，请填写后重试」。</li>
+        <li>只填主题「摄影社秋季招新」，时间地点留空，点生成 → 应看到黄色提示，说明文字中标注「待定」。</li>
+        <li>填全时间地点再生成一次 → 文案包含时间地点，配图注明来源；点不同风格按钮，海报立即换风格。</li>
+        <li>按 F5 刷新 → 底部「历史回看」记录仍在。</li>
+      </ol>
+      <h3>说明</h3>
+      <ul>
+        <li>配图为<b>程序化示例图库</b>（本地实时绘制 SVG，非 AI 实时生成），每次生成都会在海报底部注明。</li>
+        <li>导出 PNG 在结果区点「导出 PNG」按钮，按当前画幅导出。</li>
+        <li>历史保存在浏览器 localStorage，清缓存会丢失；重要方案请导出 PNG 留档。</li>
+      </ul>
+    </section>
+  </section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

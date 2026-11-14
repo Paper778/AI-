@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mondo 海报工坊 · 一句话生成大师级海报</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231C1B19'/%3E%3Ccircle cx='16' cy='15' r='8' fill='%23C8472E'/%3E%3Crect x='9' y='23' width='14' height='2.6' rx='1.3' fill='%23B8893B'/%3E%3C/svg%3E">
+<style>
+/* ============ 设计令牌：精致编辑风 ============ */
+:root{
+  --bg:#F4F1EA; --bg-2:#EFEBE2;
+  --surface:#FFFFFF; --surface-2:#FAF8F3; --surface-3:#F2EEE6;
+  --ink:#1C1B19; --ink-2:#56524B; --ink-3:#8A847A; --ink-4:#B4ADA1;
+  --line:#E7E2D7; --line-2:#DAD3C6;
+  --accent:#C8472E; --accent-soft:#F3E2DC;
+  --teal:#2F5D50; --gold:#B8893B; --blue:#2C4A78;
+  --ok:#2F5D50; --warn:#B8893B; --err:#C8472E;
+  --radius:16px; --radius-sm:11px; --radius-xs:8px;
+  --shadow:0 1px 2px rgba(28,27,25,.04),0 12px 32px -12px rgba(28,27,25,.18);
+  --shadow-sm:0 1px 2px rgba(28,27,25,.05),0 4px 14px -8px rgba(28,27,25,.14);
+  --shadow-lg:0 24px 60px -20px rgba(28,27,25,.30);
+  --serif:"Songti SC","STSong","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;line-height:1.62;font-size:15px}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E")}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:14px;color:var(--ink)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.serif{font-family:var(--serif)}
+
+/* ============ 顶栏 ============ */
+header.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.82);
+  backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid var(--line)}
+.top-inner{max-width:1240px;margin:0 auto;padding:13px 24px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo .mk{width:38px;height:38px;border-radius:10px;background:var(--ink);display:grid;place-items:center;flex:none;box-shadow:var(--shadow-sm)}
+.logo h1{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.3px;line-height:1.1}
+.logo .sub{font-size:11px;color:var(--ink-3);letter-spacing:2px;font-weight:500}
+nav.tabs{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav.tabs button{padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--ink-2);
+  transition:all .15s;display:flex;align-items:center;gap:7px}
+nav.tabs button:hover{background:var(--surface-3);color:var(--ink)}
+nav.tabs button.active{background:var(--ink);color:#fff}
+.badge{background:var(--accent);color:#fff;border-radius:10px;font-size:10.5px;padding:0 6px;font-weight:700;min-width:17px;text-align:center;line-height:16px;height:16px}
+nav.tabs button.active .badge{background:#fff;color:var(--ink)}
+
+/* ============ 通用 ============ */
+.page{display:none;padding:34px 0 70px;animation:fade .3s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sec-title{font-family:var(--serif);font-size:25px;font-weight:700;letter-spacing:.3px;line-height:1.2}
+.sec-desc{color:var(--ink-2);font-size:13.5px;margin-top:6px;max-width:680px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.label{font-size:11.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-3);
+  display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.label::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* ============ 工坊布局 ============ */
+.studio{display:grid;grid-template-columns:372px 1fr;gap:26px;align-items:start;margin-top:24px}
+.panel{padding:22px}
+.panel+.panel{margin-top:18px}
+
+/* 场景卡 */
+.scene-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.scene-card{border:1.5px solid var(--line-2);border-radius:var(--radius-sm);padding:13px 12px;background:var(--surface);
+  transition:all .16s;text-align:left;display:flex;flex-direction:column;gap:4px}
+.scene-card:hover{border-color:var(--ink-4);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.scene-card.sel{border-color:var(--ink);background:var(--surface-2);box-shadow:var(--shadow-sm)}
+.scene-card .ic{font-size:20px;line-height:1}
+.scene-card .nm{font-weight:700;font-size:14px}
+.scene-card .ds{font-size:11.5px;color:var(--ink-3);line-height:1.4}
+
+/* 风格网格 */
+.style-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.style-card{border:1.5px solid var(--line-2);border-radius:var(--radius-sm);padding:10px 11px;background:var(--surface);
+  transition:all .16s;text-align:left;position:relative;overflow:hidden}
+.style-card:hover{border-color:var(--ink-4);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.style-card.sel{border-color:var(--ink);box-shadow:var(--shadow-sm);background:var(--surface-2)}
+.style-card .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.style-card .nm{font-weight:700;font-size:13.5px}
+.style-card .en{font-size:10.5px;color:var(--ink-3);letter-spacing:.3px}
+.dots{display:flex;gap:4px;margin-top:8px}
+.dots i{width:15px;height:15px;border-radius:50%;border:1px solid rgba(0,0,0,.08);display:block}
+.rec-tag{position:absolute;top:8px;right:8px;background:var(--accent);color:#fff;font-size:9.5px;font-weight:700;
+  padding:2px 7px;border-radius:999px;letter-spacing:.5px;opacity:0;transform:scale(.8);transition:.18s;pointer-events:none}
+.style-card.rec .rec-tag{opacity:1;transform:scale(1)}
+.rec-note{font-size:12px;color:var(--teal);background:var(--surface-3);border-radius:var(--radius-xs);
+  padding:9px 12px;margin-top:12px;line-height:1.5;display:none}
+.rec-note.show{display:block}
+
+/* 表单 */
+.field{margin-bottom:13px}
+.field .lab{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:5px;color:var(--ink-2)}
+.field .lab .cnt{color:var(--ink-4);font-weight:500;font-size:11px}
+.field input,.field textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line-2);border-radius:var(--radius-xs);
+  background:var(--surface-2);font-size:14px;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px var(--accent-soft);background:#fff}
+.field textarea{resize:vertical;min-height:60px}
+
+/* 一句话 */
+.prompt-box{border:1.5px dashed var(--line-2);border-radius:var(--radius-sm);padding:13px;background:var(--surface-2);margin-bottom:16px}
+.prompt-box textarea{width:100%;border:1.5px solid var(--line-2);border-radius:var(--radius-xs);padding:10px 12px;
+  background:#fff;font-size:13.5px;resize:vertical;min-height:46px}
+.prompt-box .pb-actions{display:flex;gap:8px;margin-top:9px;align-items:center}
+.prompt-box .hint{font-size:11.5px;color:var(--ink-3);margin-left:auto}
+
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-weight:700;font-size:14px;
+  background:var(--ink);color:#fff;transition:all .15s;box-shadow:var(--shadow-sm)}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn:active{transform:translateY(0)}
+.btn.block{width:100%;justify-content:center}
+.btn.accent{background:var(--accent)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line-2);box-shadow:none}
+.btn.ghost:hover{border-color:var(--ink-4);background:var(--surface-2)}
+.btn.sm{padding:7px 13px;font-size:12.5px;border-radius:999px}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+
+/* 提示条 */
+.alert{border-radius:var(--radius-sm);padding:11px 15px;font-size:13px;font-weight:600;margin:12px 0;display:none;border:1px solid}
+.alert.show{display:block;animation:fade .2s}
+.alert.err{background:#FBEDEA;border-color:#E8C3BA;color:#9A3320}
+.alert.warn{background:#FBF3E4;border-color:#E9D3A8;color:#8A5E1C}
+.alert.ok{background:#EAF1EE;border-color:#C3D8D0;color:#235344}
+
+/* ============ 右侧画布区 ============ */
+.stage{position:sticky;top:84px;display:flex;flex-direction:column;gap:16px}
+.stage-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stage-bar .meta{font-size:12.5px;color:var(--ink-3);font-weight:600}
+.stage-bar .spacer{flex:1}
+.chip{font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:999px;background:var(--surface);
+  border:1px solid var(--line-2);color:var(--ink-2)}
+.canvas-wrap{background:
+  radial-gradient(circle at 30% 20%,rgba(200,71,46,.05),transparent 60%),
+  radial-gradient(circle at 80% 80%,rgba(47,93,80,.05),transparent 60%),
+  linear-gradient(160deg,#F1EDE4,#E9E4D9);
+  border-radius:var(--radius);padding:30px;display:grid;place-items:center;
+  border:1px solid var(--line);min-height:520px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.poster-shadow{filter:drop-shadow(0 18px 40px rgba(28,27,25,.22))}
+.poster-empty{text-align:center;color:var(--ink-3);max-width:320px}
+.poster-empty .big{font-family:var(--serif);font-size:30px;color:var(--ink-4);margin-bottom:10px}
+.poster-empty .ex{font-size:13px;margin-top:8px;color:var(--ink-4)}
+.poster-svg{width:100%;height:auto;display:block;border-radius:6px}
+
+/* 文案区 */
+.copy-block{margin-bottom:12px}
+.copy-block .ch{font-size:11px;font-weight:800;letter-spacing:1px;color:var(--accent);margin-bottom:5px;
+  display:flex;align-items:center;gap:7px;text-transform:uppercase}
+.copy-block .ch .tag{font-weight:600;color:var(--ink-3);font-size:10px;letter-spacing:0;
+  border:1px solid var(--line-2);border-radius:5px;padding:1px 6px;text-transform:none}
+.copy-block [contenteditable]{border:1.5px solid var(--line-2);border-radius:var(--radius-xs);
+  padding:9px 12px;background:var(--surface-2);font-size:14px;line-height:1.55;transition:.15s}
+.copy-block [contenteditable]:focus{outline:none;border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px var(--accent-soft)}
+.copy-block .scene{font-size:13px;background:var(--surface-3)}
+.acts{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+
+.ratio-row{display:flex;gap:7px;flex-wrap:wrap}
+.ratio-row button{border:1.5px solid var(--line-2);background:var(--surface);border-radius:999px;
+  padding:6px 13px;font-size:12.5px;font-weight:600;color:var(--ink-2);transition:.15s}
+.ratio-row button:hover{border-color:var(--ink-4)}
+.ratio-row button.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ============ 画廊 ============ */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;margin-top:24px}
+.gal-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow-sm);transition:.18s}
+.gal-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.gal-card .thumb{padding:18px;background:var(--surface-3);display:grid;place-items:center}
+.gal-card .thumb svg{width:100%;height:auto;border-radius:4px;filter:drop-shadow(0 8px 18px rgba(28,27,25,.16))}
+.gal-card .meta{padding:13px 15px}
+.gal-card .meta .t{font-weight:700;font-size:14px;font-family:var(--serif)}
+.gal-card .meta .s{font-size:12px;color:var(--ink-3);margin-top:3px}
+.gal-card .meta .use{margin-top:10px}
+
+/* ============ 历史 ============ */
+.hist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;margin-top:22px}
+.hist-card{padding:11px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.hist-card .thumb{border-radius:var(--radius-xs);overflow:hidden;background:var(--surface-3);display:grid;place-items:center}
+.hist-card .thumb svg{width:100%;height:auto}
+.hist-card .meta{font-size:13px;margin:9px 3px 3px;font-weight:700;font-family:var(--serif)}
+.hist-card .time{font-size:11px;color:var(--ink-3);margin:0 3px 9px;line-height:1.4}
+.hist-card .acts{display:flex;gap:6px;flex-wrap:wrap}
+.empty-tip{color:var(--ink-3);text-align:center;padding:50px 20px;font-size:14px;background:var(--surface);
+  border:1px dashed var(--line-2);border-radius:var(--radius)}
+
+/* ============ 表格 ============ */
+.table-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow-sm)}
+table.tb{width:100%;border-collapse:collapse;font-size:13px;min-width:760px}
+table.tb th{background:var(--surface-3);color:var(--ink-2);padding:12px 14px;text-align:left;font-weight:700;font-size:12px;
+  letter-spacing:.3px;border-bottom:1px solid var(--line-2)}
+table.tb td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+table.tb tr:last-child td{border-bottom:none}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:700}
+.pill.free{background:#EAF1EE;color:#235344;border:1px solid #C3D8D0}
+.pill.no{background:#FBEDEA;color:#9A3320;border:1px solid #E8C3BA}
+.pill.wait{background:#FBF3E4;color:#8A5E1C;border:1px solid #E9D3A8}
+.pill.yes{background:#E7EEF6;color:var(--blue);border:1px solid #C7D6EA}
+
+/* 步骤 / 列表 */
+.steps{counter-reset:s;list-style:none;margin-top:16px}
+.steps li{position:relative;padding:13px 14px 13px 48px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-sm);margin-bottom:10px;font-size:13.5px;box-shadow:var(--shadow-sm)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  width:24px;height:24px;background:var(--accent);color:#fff;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12.5px}
+.kbox{background:var(--surface-2);border-left:4px solid var(--teal);padding:13px 16px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  font-size:13.5px;margin:14px 0;line-height:1.7}
+.kbox.warn{border-left-color:var(--gold);background:#FBF6EC}
+.kbox b{color:var(--teal)}
+.notdo{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.notdo .pill.no{margin:0}
+.must-list{margin:8px 0 0 20px;font-size:13.5px;line-height:1.95}
+
+/* ============ 弹层：风格对比 ============ */
+.modal{position:fixed;inset:0;z-index:80;background:rgba(28,27,25,.5);backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;padding:30px}
+.modal.show{display:flex;animation:fade .2s}
+.modal-box{background:var(--surface);border-radius:var(--radius);max-width:960px;width:100%;max-height:90vh;
+  overflow:auto;box-shadow:var(--shadow-lg);padding:24px}
+.modal-box h3{font-family:var(--serif);font-size:20px;margin-bottom:4px}
+.modal-box .sub{font-size:13px;color:var(--ink-3);margin-bottom:18px}
+.compare-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.cmp{border:1.5px solid var(--line-2);border-radius:var(--radius-sm);overflow:hidden;cursor:pointer;transition:.16s;background:var(--surface)}
+.cmp:hover{border-color:var(--ink);transform:translateY(-2px);box-shadow:var(--shadow)}
+.cmp .ct{background:var(--surface-3);padding:12px;display:grid;place-items:center}
+.cmp .ct svg{width:100%;height:auto;border-radius:4px;filter:drop-shadow(0 6px 14px rgba(28,27,25,.16))}
+.cmp .cm{padding:10px 13px;display:flex;justify-content:space-between;align-items:center}
+.cmp .cm .nm{font-weight:700;font-size:13.5px}
+.cmp .cm .en{font-size:10.5px;color:var(--ink-3)}
+.modal-close{position:absolute;top:18px;right:22px;font-size:24px;color:#fff;cursor:pointer;line-height:1}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:#fff;
+  padding:11px 20px;border-radius:999px;font-size:13.5px;font-weight:600;z-index:99;box-shadow:var(--shadow-lg);
+  opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{background:var(--ink);color:#A9A295;text-align:center;padding:26px 20px;font-size:12px;margin-top:40px;line-height:1.7}
+footer b{color:#E6DFD2}
+
+@media(max-width:980px){
+  .studio{grid-template-columns:1fr}
+  .stage{position:static}
+  .canvas-wrap{min-height:auto}
+}
+@media(max-width:560px){
+  .scene-grid,.style-grid,.compare-grid{grid-template-columns:1fr}
+  nav.tabs{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="logo" href="#" onclick="go('workshop');return false">
+      <div class="mk"><svg width="22" height="22" viewBox="0 0 32 32"><circle cx="16" cy="15" r="8" fill="#C8472E"/><rect x="9" y="23" width="14" height="2.6" rx="1.3" fill="#B8893B"/></svg></div>
+      <div><h1 class="serif">Mondo 海报工坊</h1><div class="sub">ONE-LINE POSTER STUDIO</div></div>
+    </a>
+    <nav class="tabs" id="tabs">
+      <button data-page="workshop" class="active">工坊</button>
+      <button data-page="gallery">灵感画廊</button>
+      <button data-page="history">历史<span class="badge" id="histBadge" style="display:none">0</span></button>
+      <button data-page="tests">对照表</button>
+      <button data-page="channels">渠道</button>
+      <button data-page="guide">说明</button>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+
+<!-- ============ 工坊 ============ -->
+<section class="page active" id="page-workshop">
+  <h2 class="sec-title serif">一句话，生成大师级海报</h2>
+  <p class="sec-desc">选场景 → 填要点（或直接用一句话描述）→ 即时生成文案与示例配图。所有成品保存在本机浏览器，离线可用。</p>
+
+  <div class="studio">
+    <!-- 左：控制面板 -->
+    <div>
+      <div class="card panel">
+        <div class="label">① 选择场景</div>
+        <div class="scene-grid" id="scenePick"></div>
+      </div>
+
+      <div class="card panel">
+        <div class="label">✶ 一句话智能生成</div>
+        <div class="prompt-box">
+          <textarea id="promptInput" placeholder="例如：为科幻小说《三体》做一张概念派书籍封面；或：社团招新，主题 摄影社秋季招新，时间 10月15日"></textarea>
+          <div class="pb-actions">
+            <button class="btn sm accent" id="parseBtn">智能解析</button>
+            <span class="hint">自动识别场景 / 标题 / 要点</span>
+          </div>
+        </div>
+        <div class="label">② 填写要点</div>
+        <div id="formFields"></div>
+        <div class="alert err" id="errBox"></div>
+        <div class="alert warn" id="warnBox"></div>
+        <button class="btn block accent" id="genBtn">生成海报方案</button>
+      </div>
+
+      <div class="card panel">
+        <div class="label">③ 艺术风格（14 位大师）</div>
+        <div class="style-grid" id="stylePick"></div>
+        <div class="rec-note" id="recNote"></div>
+      </div>
+
+      <div class="card panel">
+        <div class="label">④ 画幅比例</div>
+        <div class="ratio-row" id="ratioRow"></div>
+      </div>
+    </div>
+
+    <!-- 右：画布 + 文案 -->
+    <div class="stage">
+      <div class="stage-bar">
+        <span class="meta" id="stageMeta">未生成</span>
+        <span class="spacer"></span>
+        <button class="btn sm ghost" id="compareBtn" disabled>风格对比</button>
+        <button class="btn sm ghost" id="saveBtn" disabled>存入历史</button>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <div class="poster-empty" id="posterEmpty">
+          <div class="big serif">空白画布</div>
+          在左侧选择场景、填写要点后点击「生成海报方案」，<br>大师级海报将出现在这里。
+          <div class="ex">提示：试试用一句话描述你的需求 →</div>
+        </div>
+        <div id="posterSvg" style="display:none;width:100%;max-width:420px"></div>
+      </div>
+
+      <div class="card panel" id="copyPanel" style="display:none">
+        <div class="label">⑤ 文案与画面描述（点击即可修改）</div>
+        <div class="copy-block"><div class="ch">主标题</div><div contenteditable="true" id="outTitle"></div></div>
+        <div class="copy-block"><div class="ch">副标题</div><div contenteditable="true" id="outSub"></div></div>
+        <div class="copy-block"><div class="ch">说明文字</div><div contenteditable="true" id="outBody"></div></div>
+        <div class="copy-block"><div class="ch">画面描述 <span class="tag">用于出图 / Mondo 风格</span></div><div contenteditable="true" class="scene" id="outScene"></div></div>
+        <div class="acts">
+          <button class="btn" id="exportPng">导出 PNG</button>
+          <button class="btn ghost" id="exportSvg">导出 SVG</button>
+          <button class="btn ghost" id="resetBtn">清空重做</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 灵感画廊 ============ -->
+<section class="page" id="page-gallery">
+  <h2 class="sec-title serif">灵感画廊</h2>
+  <p class="sec-desc">精选场景 × 风格组合示例，点击任意一张可直接载入工坊继续编辑。</p>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<!-- ============ 历史 ============ -->
+<section class="page" id="page-history">
+  <h2 class="sec-title serif">历史回看</h2>
+  <p class="sec-desc">每次生成的输入、文案、配图与时间都保存在本机浏览器（localStorage），关闭重开仍在。清缓存会丢失，重要成品请用「导出 PNG」留档。</p>
+  <div style="margin:16px 0"><button class="btn ghost sm" id="clearHistBtn">清空全部历史</button></div>
+  <div id="histList"></div>
+</section>
+
+<!-- ============ 对照表 ============ -->
+<section class="page" id="page-tests">
+  <h2 class="sec-title serif">「输入要点 → 文案覆盖 → 配图匹配」对照表</h2>
+  <p class="sec-desc">共 8 条可重复执行的测试用例。点击「载入此用例」会自动跳转到工坊并填好要点，按「预期结果」逐条核对即可。</p>
+  <div class="table-wrap"><table class="tb" id="testTable"></table></div>
+</section>
+
+<!-- ============ 渠道 ============ -->
+<section class="page" id="page-channels">
+  <h2 class="sec-title serif">生图渠道登记表</h2>
+  <p class="sec-desc">本期无稳定免费实时生图渠道，默认使用内置「示例图库」兜底并在页面注明，不假装 AI 实时生成。密钥只放本机环境变量，不进仓库、不进截图。</p>
+  <div class="table-wrap"><table class="tb" id="channelTable"></table></div>
+  <div class="kbox warn"><b>密钥安全约定：</b>任何 API Key 只允许存放在本机环境变量（如 <code>POSTER_IMG_API_KEY</code>），由程序运行时读取；严禁写进代码、提交到仓库、出现在截图或报告里。</div>
+</section>
+
+<!-- ============ 说明 ============ -->
+<section class="page" id="page-guide">
+  <h2 class="sec-title serif">使用说明 · 首次运行自检</h2>
+  <p class="sec-desc">本项目为纯静态网页，无需安装任何软件、无需联网、无后端与数据库。</p>
+  <div class="kbox"><b>如何启动：</b>进入项目文件夹，双击 <code>index.html</code>，用浏览器（Edge / Chrome）打开即可。<br><b>如何停止：</b>关闭浏览器标签页即可。</div>
+  <div class="label" style="margin-top:24px">首次运行自检（共 4 步，含 1 条失败路径）</div>
+  <ol class="steps" id="selfCheck"></ol>
+  <div class="label" style="margin-top:24px">必做 8 条 / 不做清单</div>
+  <div class="card panel">
+    <b style="color:var(--teal)">必做 8 条：</b>
+    <ol class="must-list" id="mustList"></ol>
+    <b style="color:var(--accent)">不做：</b>
+    <div class="notdo" id="notdoList"></div>
+  </div>
+</section>
+</div>
+
+<div class="modal" id="compareModal">
+  <div class="modal-close" onclick="closeCompare()">×</div>
+  <div class="modal-box">
+    <h3 class="serif">风格对比</h3>
+    <div class="sub">同一方案，不同设计成品。点击任意一张应用该风格。</div>
+    <div class="compare-grid" id="compareGrid"></div>
+  </div>
+</div>
+
+<footer>
+  <b>Mondo 海报工坊</b> · 纯本地静态网站（示例图库兜底，非 AI 实时生成）<br>
+  参考「乔木 Mondo 海报设计」理念：一句话生成大师级设计 · 离线可用 · 数据仅存本机
+</footer>
+
+<script>
+'use strict';
+/* ============================================================
+   Mondo 海报工坊 —— 纯原生 JS，无外部依赖（致敬 qiaomu-mondo-poster-design）
+   ============================================================ */
+
+/* ---------- 场景模板（7 种，含课程要求的 3 种） ---------- */
+const SCENES = {
+  club:{name:'社团招新',icon:'📣',ds:'招新 / 活动',rec:'guochao',recWhy:'红色与描金国潮最能传递热闹与归属感',
+    fields:[
+      {k:'title',lab:'活动主题 / 社团名',lvl:'hard',max:30,ph:'如：摄影社秋季招新'},
+      {k:'time',lab:'活动时间',lvl:'soft',ph:'如：10月15日 18:30'},
+      {k:'place',lab:'活动地点',lvl:'soft',ph:'如：学生活动中心301'},
+      {k:'slogan',lab:'宣传标语（可选）',lvl:'optional',ph:'如：用镜头记录青春'},
+      {k:'target',lab:'招新对象（可选）',lvl:'optional',ph:'如：全体在校同学'}
+    ]},
+  lecture:{name:'学术讲座',icon:'🎓',ds:'分享 / 论坛',rec:'swiss',recWhy:'瑞士国际风网格严谨，契合学术理性',
+    fields:[
+      {k:'title',lab:'讲座主题',lvl:'hard',max:30,ph:'如：人工智能的过去与未来'},
+      {k:'speaker',lab:'主讲人（可选）',lvl:'optional',ph:'如：张教授'},
+      {k:'time',lab:'讲座时间',lvl:'soft',ph:'如：10月18日 19:00'},
+      {k:'place',lab:'讲座地点',lvl:'soft',ph:'如：图书馆报告厅'},
+      {k:'org',lab:'主办单位（可选）',lvl:'optional',ph:'如：计算机学院'}
+    ]},
+  contest:{name:'比赛宣传',icon:'🏆',ds:'竞赛 / 征集',rec:'bauhaus',recWhy:'包豪斯三原色几何，充满竞技张力',
+    fields:[
+      {k:'title',lab:'比赛名称',lvl:'hard',max:30,ph:'如：校园程序设计大赛'},
+      {k:'deadline',lab:'报名截止（可选）',lvl:'optional',ph:'如：10月20日 24:00'},
+      {k:'time',lab:'比赛时间',lvl:'soft',ph:'如：10月25日 全天'},
+      {k:'place',lab:'比赛地点',lvl:'soft',ph:'如：实训楼机房'},
+      {k:'prize',lab:'奖项设置（可选）',lvl:'optional',ph:'如：一等奖 1 名，奖金 1000 元'}
+    ]},
+  book:{name:'书籍封面',icon:'📖',ds:'小说 / 专著',rec:'chip-kidd',recWhy:'概念派（Chip Kidd）以符号化封面闻名',
+    fields:[
+      {k:'title',lab:'书名',lvl:'hard',max:24,ph:'如：三体'},
+      {k:'author',lab:'作者（可选）',lvl:'optional',ph:'如：刘慈欣'},
+      {k:'tagline',lab:'一句话推荐（可选）',lvl:'optional',ph:'如：给岁月以文明'},
+      {k:'series',lab:'丛书 / 出版社（可选）',lvl:'optional',ph:'如：科幻经典文库'}
+    ]},
+  album:{name:'专辑封面',icon:'💿',ds:'唱片 / 单曲',rec:'deco',recWhy:'装饰艺术几何与烫金，复古又摩登',
+    fields:[
+      {k:'title',lab:'专辑名',lvl:'hard',max:24,ph:'如：夜的第七章'},
+      {k:'artist',lab:'艺人（可选）',lvl:'optional',ph:'如：周杰伦'},
+      {k:'year',lab:'年份（可选）',lvl:'optional',ph:'如：2006'},
+      {k:'track',lab:'主打曲（可选）',lvl:'optional',ph:'如：夜曲'}
+    ]},
+  movie:{name:'电影海报',icon:'🎬',ds:'影片 / 观影会',rec:'olly-moss',recWhy:'负空间双关（Olly Moss）是影迷最爱',
+    fields:[
+      {k:'title',lab:'影片名',lvl:'hard',max:24,ph:'如：花样年华'},
+      {k:'star',lab:'导演 / 主演（可选）',lvl:'optional',ph:'如：王家卫'},
+      {k:'release',lab:'上映 / 放映（可选）',lvl:'optional',ph:'如：2000'},
+      {k:'genre',lab:'类型（可选）',lvl:'optional',ph:'如：爱情 / 剧情'}
+    ]},
+  social:{name:'社媒封面',icon:'📱',ds:'公众号 / 小红书',rec:'wes',recWhy:'对称美学（Wes Anderson）色彩治愈、辨识度高',
+    fields:[
+      {k:'title',lab:'标题',lvl:'hard',max:22,ph:'如：秋天一定要去的 5 个地方'},
+      {k:'subtitle',lab:'副标题（可选）',lvl:'optional',ph:'如：附超全攻略'},
+      {k:'account',lab:'账号（可选）',lvl:'optional',ph:'如：旅行日记'},
+      {k:'date',lab:'日期（可选）',lvl:'optional',ph:'如：2026.10'}
+    ]}
+};
+const SCENE_EN={club:'CLUB RECRUITMENT',lecture:'ACADEMIC LECTURE',contest:'COMPETITION',
+  book:'BOOK COVER',album:'ALBUM COVER',movie:'FILM POSTER',social:'SOCIAL COVER'};
+
+/* ---------- 14 种 Mondo 设计大师风格 ---------- */
+const STYLES = {
+  'saul-bass':{name:'极简几何',en:'Saul Bass',kind:'geo',frame:'line',font:'sans',weight:900,
+    bg:'#F2E9DC',fg:'#1C1B19',a:'#C8472E',a2:'#1F4E79',mut:'#C9BFA9',
+    scene:'大块切割色块与粗条纹，单一几何符号为视觉中心，3 色丝网印刷，大量留白'},
+  'olly-moss':{name:'负空间双关',en:'Olly Moss',kind:'negative',frame:'none',font:'sans',weight:800,
+    bg:'#16324F',fg:'#F2E9DC',a:'#E8B520',a2:'#F2E9DC',mut:'#3E5A78',
+    scene:'深蓝底单色剪影，主体轮廓的负空间里隐藏第二重意象，图底反转、一语双关'},
+  'kilian-eng':{name:'几何未来',en:'Kilian Eng',kind:'grid',frame:'none',font:'sans',weight:800,
+    bg:'#0E1A2B',fg:'#EAF2FF',a:'#37D6E0',a2:'#FF6B3D',mut:'#27415E',
+    scene:'精密网格线与同心圆环、透视几何，青蓝与橙红高对比，复古 70 年代未来主义'},
+  'mucha':{name:'新艺术',en:'Alphonse Mucha',kind:'floral',frame:'arch',font:'serif',weight:700,
+    bg:'#EFE6D2',fg:'#3A3526',a:'#2E6B4F',a2:'#B8860B',mut:'#D8CBA8',
+    scene:'拱形画框与流动曲线，墨绿与烫金配色，装饰性花卉纹样环绕，穆夏新艺术运动'},
+  'wenyi':{name:'文艺水彩',en:'Watercolor',kind:'wash',frame:'none',font:'serif',weight:600,
+    bg:'#F6F1EA',fg:'#4A443B',a:'#C98B8B',a2:'#7E97A1',mut:'#E2D8CC',
+    scene:'柔和水彩晕染色块，低饱和藕粉与雾蓝，轻盈留白、纸纹颗粒，温暖文艺手绘感'},
+  'guochao':{name:'国潮',en:'Guochao',kind:'guo',frame:'border',font:'serif',weight:800,
+    bg:'#F3E6CF',fg:'#7A1F17',a:'#C02A1E',a2:'#D4A017',mut:'#DBC79E',
+    scene:'朱砂红与描金国潮配色，回纹边框与祥云、朱印章元素，传统纹样现代表达'},
+  'chip-kidd':{name:'概念派',en:'Chip Kidd',kind:'concept',frame:'none',font:'sans',weight:900,
+    bg:'#F4F1EA',fg:'#141414',a:'#E23744',a2:'#141414',mut:'#CFC9BE',
+    scene:'大胆排版与单一强符号，高对比黑白加一点红，概念化视觉提炼，书籍封面经典手法'},
+  'wes':{name:'对称美学',en:'Wes Anderson',kind:'sym',frame:'line',font:'serif',weight:700,
+    bg:'#F3E4D0',fg:'#3B4A5A',a:'#E1856B',a2:'#5C8C8C',mut:'#D8C3A5',
+    scene:'严格中心对称构图，粉橘与雾蓝复古配色，细线分隔，治愈而精致的怀旧感'},
+  'bauhaus':{name:'包豪斯',en:'Bauhaus',kind:'bauhaus',frame:'none',font:'sans',weight:800,
+    bg:'#F0EBE0',fg:'#1C1B19',a:'#D1332B',a2:'#1F5FA8',mut:'#E3B23C',
+    scene:'三原色（红蓝黄）与基本形（圆/三角/方）构成，直线与网格，现代设计源头'},
+  'deco':{name:'装饰艺术',en:'Art Deco',kind:'deco',frame:'border',font:'serif',weight:800,
+    bg:'#15212E',fg:'#EBD9A8',a:'#C9A24B',a2:'#C0392B',mut:'#2C4254',
+    scene:'金色几何扇形与阶梯线条，对称放射，黑金配色，1920 年代摩登奢华'},
+  'swiss':{name:'瑞士国际',en:'Swiss',kind:'swiss',frame:'line',font:'sans',weight:800,
+    bg:'#F4F1EA',fg:'#1C1B19',a:'#E23744',a2:'#1C1B19',mut:'#C9C3B7',
+    scene:'严谨网格、左对齐大字号无衬线标题、一个红点焦点，国际主义版式'},
+  'riso':{name:'油印风',en:'Risograph',kind:'riso',frame:'none',font:'sans',weight:800,
+    bg:'#F3EFE6',fg:'#2B2B2B',a:'#FF5C8A',a2:'#2BB7C4',mut:'#FFD23F',
+    scene:'双色叠印、故意错位套印，荧光粉与湖蓝，孔版印刷的颗粒与活力'},
+  'penguin':{name:'经典纹样',en:'Penguin Cloth',kind:'penguin',frame:'border',font:'serif',weight:700,
+    bg:'#E7DEC9',fg:'#33271B',a:'#9C2B2B',a2:'#C8A04B',mut:'#BCA888',
+    scene:'布纹肌理封面，烫金细边框与中央纹样带，经典出版社丛书气质，沉稳典雅'},
+  'vapor':{name:'蒸汽波',en:'Vaporwave',kind:'vapor',frame:'none',font:'sans',weight:800,
+    bg:'#1B1140',fg:'#F5E6FF',a:'#FF6AD5',a2:'#27E1C1',mut:'#5B3FA0',
+    scene:'渐变落日与透视网格地平线，霓虹粉紫与青，复古未来主义数字怀旧'}
+};
+
+/* ---------- 5 种画幅 ---------- */
+const RATIOS = {
+  '9:16':{w:1080,h:1920,lab:'9:16 竖版海报'},
+  '3:4' :{w:1080,h:1440,lab:'3:4 小红书'},
+  '1:1' :{w:1080,h:1080,lab:'1:1 方形'},
+  '16:9':{w:1920,h:1080,lab:'16:9 文章'},
+  '21:9':{w:2100,h:900, lab:'21:9 公众号封面'}
+};
+
+/* ---------- 全局状态 ---------- */
+const state = { scene:'club', style:'saul-bass', ratio:'9:16', copy:null, v:{}, lastId:null };
+const HKEY='mondo_poster_history_v1';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const val=k=>{const el=$('in_'+k);return el?el.value.trim():'';};
+
+/* ---------- 导航 ---------- */
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+  if(page==='history')renderHistory();
+  if(page==='gallery')renderGallery();
+  window.scrollTo({top:0});
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)go(b.dataset.page);});
+
+/* ---------- 场景选择 ---------- */
+function renderScenePick(){
+  $('scenePick').innerHTML=Object.entries(SCENES).map(([id,s])=>
+    `<button class="scene-card ${id===state.scene?'sel':''}" data-scene="${id}">
+      <span class="ic">${s.icon}</span><span class="nm">${s.name}</span><span class="ds">${s.ds}</span>
+    </button>`).join('');
+  $('scenePick').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    state.scene=b.dataset.scene;renderScenePick();renderForm();applyRec();hideAlerts();
+  });
+}
+
+/* ---------- 表单 ---------- */
+function renderForm(prefill){
+  const s=SCENES[state.scene];
+  $('formFields').innerHTML=s.fields.map(f=>{
+    const v=prefill&&prefill[f.k]!=null?esc(prefill[f.k]):'';
+    const cnt=f.max?`<span class="cnt"><span id="cnt_${f.k}">${[...v].length}</span>/${f.max}</span>`:'';
+    return `<div class="field"><div class="lab">${f.lab}${cnt}</div>
+      <input id="in_${f.k}" maxlength="${f.max ? f.max * 2 : 120}" placeholder="${f.ph}" value="${v}"></div>`;
+  }).join('');
+  const title=$('in_title');
+  if(title){
+    const tmax=(s.fields.find(f=>f.k==='title')||{}).max||30;
+    const sync=()=>{
+      const c=$('cnt_title');if(!c)return;
+      const n=[...title.value.trim()].length;
+      c.textContent=n;
+      c.style.color=n>tmax?'#C0392B':'';   // 超出字数上限时计数器变红，提示将被拒绝
+      c.style.fontWeight=n>tmax?'700':'500';
+    };
+    title.addEventListener('input',sync);
+    sync();
+  }
+}
+function applyRec(){
+  const rec=SCENES[state.scene].rec;
+  state.style=rec;
+  renderStylePick();
+  const note=$('recNote');
+  note.innerHTML=`💡 推荐风格：<b>${STYLES[rec].name}</b> — ${SCENES[state.scene].recWhy}`;
+  note.classList.add('show');
+}
+function hideAlerts(){$('errBox').classList.remove('show');$('warnBox').classList.remove('show');}
+
+/* ---------- 风格选择 ---------- */
+function renderStylePick(){
+  const rec=SCENES[state.scene].rec;
+  $('stylePick').innerHTML=Object.entries(STYLES).map(([id,s])=>
+    `<button class="style-card ${id===state.style?'sel':''} ${id===rec?'rec':''}" data-style="${id}">
+      <span class="rec-tag">推荐</span>
+      <div class="row"><span class="nm">${s.name}</span></div>
+      <div class="en">${s.en}</div>
+      <div class="dots"><i style="background:${s.bg}"></i><i style="background:${s.a}"></i><i style="background:${s.a2}"></i></div>
+    </button>`).join('');
+  $('stylePick').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    state.style=b.dataset.style;
+    $('recNote').classList.remove('show');
+    renderStylePick();
+    if(state.copy){drawPoster();}
+  });
+}
+function renderRatioRow(){
+  $('ratioRow').innerHTML=Object.entries(RATIOS).map(([id,r])=>
+    `<button data-ratio="${id}" class="${id===state.ratio?'sel':''}">${r.lab}</button>`).join('');
+  $('ratioRow').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.ratio=b.dataset.ratio;renderRatioRow();if(state.copy)drawPoster();});
+}
+
+/* ---------- 一句解析 ---------- */
+function parsePrompt(){
+  const txt=$('promptInput').value.trim();
+  if(!txt){toast('请先输入一句话描述');return;}
+  let scene=state.scene;
+  const kw={book:['书','小说','著作','专著','出版'],album:['专辑','唱片','单曲','歌','音乐','cd'],
+    movie:['电影','影片','观影','影','院线'],lecture:['讲座','分享','论坛','演讲','报告'],
+    contest:['比赛','大赛','竞赛','征集','评选'],club:['招新','社团','迎新','纳新'],
+    social:['公众号','小红书','封面','推文','社媒','朋友圈']};
+  for(const [sc,arr] of Object.entries(kw)){if(arr.some(w=>txt.includes(w))){scene=sc;break;}}
+  // 提取《》或「」或""中的标题
+  let title='';
+  let m=txt.match(/[《「"]([^》」"]+)[》」"]/);
+  if(m)title=m[1];
+  else{ // 取「为/给 X 做/生成」结构
+    m=txt.match(/(?:为|给|帮|做|生成|设计|一张|一幅)\s*([一-龥A-Za-z0-9]{2,16}?)(?:的|做|生成|设计|封面|海报|宣传|招新|活动)/);
+    if(m)title=m[1].replace(/^(一张|一幅|一个)/,'');
+  }
+  state.scene=scene;renderScenePick();
+  const prefill={title:title||''};
+  renderForm(prefill);applyRec();hideAlerts();
+  toast(`已识别：场景「${SCENES[scene].name}」${title?` · 标题「${title}」`:''}`);
+}
+
+/* ---------- 校验 ---------- */
+function validate(){
+  const s=SCENES[state.scene],v={};
+  s.fields.forEach(f=>v[f.k]=val(f.k));
+  const title=v.title||'';
+  if(!title)return {ok:false,level:'err',msg:'失败：标题不能为空，请填写后重试。'};
+  const max=s.fields.find(f=>f.k==='title').max||30;
+  if([...title].length>max)return {ok:false,level:'err',msg:`失败：标题不能超过 ${max} 字（当前 ${[...title].length} 字），请精简后重试。`};
+  const miss=[];
+  if('time' in v && !v.time)miss.push('时间');
+  if('place' in v && !v.place)miss.push('地点');
+  return {ok:true,v,miss};
+}
+
+/* ---------- 文案生成引擎 ---------- */
+const TBD='待定';
+function generateCopy(v,miss){
+  const sc=state.scene, st=STYLES[state.style];
+  const time=v.time||TBD, place=v.place||TBD;
+  let title=v.title, sub='', body='', scene='';
+  if(sc==='club'){
+    sub=v.slogan||'加入我们 · 一起把热爱玩出名堂';
+    body=`【招新时间】${time}\n【招新地点】${place}`+(v.target?`\n【招新对象】${v.target}`:'\n【招新对象】全体在校同学');
+    body+='\n无需经验，现场可报名，期待与你相遇！';
+    scene=`社团招新海报，主体为一只呼喊中的扩音器与飞溅的星形光点，人物以剪影呈现、不出现真人肖像；${st.scene}；竖版构图，主标题醒目，预留时间地点信息位。`;
+  }else if(sc==='lecture'){
+    sub=(v.speaker?`主讲：${v.speaker}　`:'')+'学术讲座 · 思想交锋';
+    body=`【主讲人】${v.speaker||TBD}\n【讲座时间】${time}\n【讲座地点】${place}`+(v.org?`\n【主办单位】${v.org}`:'');
+    body+='\n座位有限，欢迎全校师生到场聆听。';
+    scene=`学术讲座海报，主体为一本翻开的书与上方发光的灯泡（知识与洞见的象征），几何化处理、不出现真人肖像；${st.scene}；严谨而有序的版式，预留主讲人与时间地点信息位。`;
+  }else if(sc==='contest'){
+    sub=v.prize?`奖项：${v.prize}`:'火热报名中 · 以实力一较高下';
+    body=`【报名截止】${v.deadline||TBD}\n【比赛时间】${time}\n【比赛地点】${place}`+(v.prize?`\n【奖项设置】${v.prize}`:'');
+    body+='\n欢迎踊跃报名，赛场见真章！';
+    scene=`比赛宣传海报，主体为一座奖杯与两面交叉旗帜、环绕桂冠线条，象征荣誉与竞技，不出现真人肖像；${st.scene}；富有张力的对比构图，预留报名截止与时间地点信息位。`;
+  }else if(sc==='book'){
+    sub=v.author?`${v.author} 著`:'值得一读';
+    body=[v.tagline&&`【荐语】${v.tagline}`,v.series&&`【丛书】${v.series}`].filter(Boolean).join('\n');
+    if(!body)body='一部值得反复品读的作品。';
+    scene=`书籍封面，主体为与书意相关的抽象符号（如星球、几何或物件剪影），不出现真人肖像；${st.scene}；竖版或方形构图，书名醒目，作者与丛书信息留位。`;
+  }else if(sc==='album'){
+    sub=v.artist?`${v.artist}`:'全新作品';
+    body=[v.year&&`【年份】${v.year}`,v.track&&`【主打】${v.track}`].filter(Boolean).join('\n');
+    if(!body)body='聆听此刻的声音。';
+    scene=`专辑封面，主体为唱片、声波或乐器抽象符号，不出现真人肖像；${st.scene}；方形构图，专辑名与艺人名留位。`;
+  }else if(sc==='movie'){
+    sub=v.genre||(v.star?`导演 / 主演 ${v.star}`:'光影盛宴');
+    body=[v.star&&`【主创】${v.star}`,v.release&&`【年份】${v.release}`,v.genre&&`【类型】${v.genre}`].filter(Boolean).join('\n');
+    if(!body)body='大银幕上的难忘一夜。';
+    scene=`电影海报，主体为与影片意象相关的符号（如钟表、门窗、星月），不出现真人肖像；${st.scene}；竖版构图，片名醒目，主创信息留位。`;
+  }else{ // social
+    sub=v.subtitle||'点击收藏';
+    body=[v.account&&`【账号】${v.account}`,v.date&&`【日期】${v.date}`].filter(Boolean).join('\n');
+    if(!body)body='干货满满，建议先码住。';
+    scene=`社媒封面，主体为与内容相关的符号或几何装饰，不出现真人肖像；${st.scene}；横版或方形构图，标题醒目，账号与日期留位。`;
+  }
+  const typeEn={club:'club recruitment',lecture:'academic lecture',contest:'competition',
+    book:'book cover',album:'album cover',movie:'film poster',social:'social media cover'}[sc];
+  const promptEn=`${typeEn} poster in Mondo alternative-poster style, screen print aesthetic, limited edition art, `+
+    `${st.en} style, palette ${st.bg}/${st.a}/${st.a2}, symbolic icon, bold typography, minimalist, vintage print grain, no real human face`;
+  scene+=`\n\n英文出图提示词：${promptEn}`;
+  return {title,sub,body,scene};
+}
+
+/* ============================================================
+   程序化矢量示例图库（SVG）—— 按 场景×风格×画幅 本地生成
+   ============================================================ */
+const FONT="'PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif";
+const FONT_SERIF="'Songti SC','STSong',Georgia,serif";
+
+function fontFor(st){return st.font==='serif'?FONT_SERIF:FONT;}
+
+/* 主题图标：抽象符号，不出现真人肖像；viewBox 0 0 200 200 */
+function symbolIcon(type,c,c2){
+  switch(type){
+    case 'club':return `<path d="M70 70 L152 34 L152 166 L70 130 Z" fill="${c}"/>
+      <path d="M70 96 L38 80 L38 120 L70 106 Z" fill="${c2}"/>
+      <path d="M162 66 Q184 100 162 134" stroke="${c2}" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M52 40 l6 12 13 2 -10 9 3 13 -12 -7 -12 7 3 -13 -10 -9 13 -2 z" fill="${c2}"/>`;
+    case 'lecture':return `<circle cx="100" cy="74" r="36" fill="${c}"/>
+      <rect x="86" y="104" width="28" height="13" rx="2" fill="${c2}"/>
+      <rect x="90" y="117" width="20" height="8" rx="2" fill="${c2}"/>
+      <g stroke="${c2}" stroke-width="6" stroke-linecap="round">
+        <line x1="100" y1="20" x2="100" y2="32"/><line x1="52" y1="40" x2="60" y2="48"/>
+        <line x1="148" y1="40" x2="140" y2="48"/><line x1="34" y1="74" x2="46" y2="74"/>
+        <line x1="154" y1="74" x2="166" y2="74"/></g>
+      <path d="M36 150 Q100 132 164 150 L164 172 Q100 154 36 172 Z" fill="${c2}"/>
+      <path d="M100 139 L100 168" stroke="${c}" stroke-width="4"/>`;
+    case 'contest':return `<path d="M70 42 L130 42 C130 96 116 116 100 120 C84 116 70 96 70 42 Z" fill="${c}"/>
+      <path d="M70 54 C46 54 44 88 70 92" stroke="${c2}" stroke-width="8" fill="none"/>
+      <path d="M130 54 C154 54 156 88 130 92" stroke="${c2}" stroke-width="8" fill="none"/>
+      <rect x="94" y="120" width="12" height="18" fill="${c2}"/>
+      <rect x="76" y="138" width="48" height="13" rx="2" fill="${c2}"/>
+      <path d="M100 58 l5 10 11 1 -8 8 2 11 -10 -6 -10 6 2 -11 -8 -8 11 -1 z" fill="${c2}"/>`;
+    case 'book':return `<path d="M40 56 Q100 40 100 56 Q100 40 160 56 L160 150 Q100 134 100 150 Q100 134 40 150 Z" fill="${c}"/>
+      <path d="M100 56 L100 150" stroke="${c2}" stroke-width="4"/>
+      <path d="M62 78 Q100 66 100 78" stroke="${c2}" stroke-width="4" fill="none"/>
+      <path d="M100 84 Q138 72 138 84" stroke="${c2}" stroke-width="4" fill="none"/>`;
+    case 'album':return `<circle cx="100" cy="100" r="58" fill="${c}"/>
+      <circle cx="100" cy="100" r="50" fill="none" stroke="${c2}" stroke-width="3"/>
+      <circle cx="100" cy="100" r="16" fill="${c2}"/>
+      <circle cx="100" cy="100" r="6" fill="${c}"/>
+      <path d="M100 50 A50 50 0 0 1 150 100" stroke="${c2}" stroke-width="4" fill="none"/>`;
+    case 'movie':return `<rect x="56" y="64" width="88" height="64" rx="6" fill="${c}"/>
+      <path d="M70 64 L70 128 M92 64 L92 128 M108 64 L108 128 M130 64 L130 128" stroke="${c2}" stroke-width="4"/>
+      <path d="M56 84 L96 84 M56 108 L96 108 M104 84 L144 84 M104 108 L144 108" stroke="${c2}" stroke-width="3"/>
+      <circle cx="100" cy="142" r="9" fill="${c2}"/><rect x="92" y="148" width="16" height="10" rx="2" fill="${c2}"/>`;
+    default:return `<rect x="52" y="58" width="96" height="64" rx="8" fill="${c}"/>
+      <path d="M70 122 L84 96 L98 116 L112 88 L130 122 Z" fill="${c2}"/>
+      <circle cx="100" cy="142" r="8" fill="${c2}"/>`;
+  }
+}
+
+/* 背景装饰：每种风格不同构图 */
+function motif(kind,W,H,st,vert){
+  const p=st.palette||st; const {a,a2,mut,fg,bg}=p;
+  switch(kind){
+    case 'geo':return `<circle cx="${W*0.06}" cy="${H*0.96}" r="${W*0.52}" fill="${a}" opacity=".92"/>
+      <circle cx="${W*0.97}" cy="${H*0.04}" r="${W*0.22}" fill="${a2}"/>
+      <rect x="0" y="${H*0.16}" width="${W*0.10}" height="${H*0.05}" fill="${fg}"/>`;
+    case 'negative':return `<circle cx="${W*0.5}" cy="${vert?H*0.30:H*0.5}" r="${W*0.30}" fill="none" stroke="${a}" stroke-width="${W*0.012}"/>
+      <circle cx="${W*0.5}" cy="${vert?H*0.30:H*0.5}" r="${W*0.40}" fill="none" stroke="${mut}" stroke-width="${W*0.006}"/>
+      ${[[0.12,0.12],[0.88,0.16],[0.16,0.6],[0.86,0.7],[0.5,0.08]].map(q=>`<circle cx="${W*q[0]}" cy="${H*q[1]}" r="${W*0.012}" fill="${a}"/>`).join('')}`;
+    case 'grid':{const cy=vert?H*0.30:H*0.5;let g=`<g stroke="${mut}" stroke-width="2" opacity=".5">`;
+      for(let i=1;i<8;i++)g+=`<line x1="${W*i/8}" y1="0" x2="${W*i/8}" y2="${H}"/>`;
+      for(let j=1;j<10;j++)g+=`<line x1="0" y1="${H*j/10}" x2="${W}" y2="${H*j/10}"/>`;
+      g+=`</g><circle cx="${W*0.5}" cy="${cy}" r="${W*0.34}" fill="none" stroke="${a}" stroke-width="${W*0.008}"/>
+        <circle cx="${W*0.5}" cy="${cy}" r="${W*0.24}" fill="none" stroke="${a2}" stroke-width="${W*0.006}"/>
+        <path d="M0 ${H} L${W*0.5} ${cy} L${W} ${H}" fill="none" stroke="${a2}" stroke-width="2" opacity=".6"/>`;return g;}
+    case 'floral':return `<rect x="${W*0.05}" y="${H*0.035}" width="${W*0.90}" height="${H*0.93}" fill="none" stroke="${a}" stroke-width="${W*0.006}" rx="${W*0.02}"/>
+      <path d="M${W*0.08} ${H*0.18} Q${W*0.5} ${H*0.06} ${W*0.92} ${H*0.18}" fill="none" stroke="${a2}" stroke-width="${W*0.008}"/>
+      ${[[0.08,0.06],[0.92,0.06],[0.08,0.94],[0.92,0.94]].map(q=>flower(W*q[0],H*q[1],W*0.05,a2,a)).join('')}`;
+    case 'wash':return `<circle cx="${W*0.20}" cy="${H*0.18}" r="${W*0.30}" fill="${a}" opacity=".26"/>
+      <circle cx="${W*0.85}" cy="${H*0.30}" r="${W*0.26}" fill="${a2}" opacity=".22"/>
+      <circle cx="${W*0.75}" cy="${H*0.85}" r="${W*0.34}" fill="${a}" opacity=".20"/>
+      <circle cx="${W*0.18}" cy="${H*0.78}" r="${W*0.22}" fill="${a2}" opacity=".18"/>`;
+    case 'guo':return `<rect x="${W*0.045}" y="${H*0.03}" width="${W*0.91}" height="${H*0.94}" fill="none" stroke="${a}" stroke-width="${W*0.012}"/>
+      <rect x="${W*0.065}" y="${H*0.048}" width="${W*0.87}" height="${H*0.904}" fill="none" stroke="${a2}" stroke-width="${W*0.004}"/>
+      <rect x="${W*0.78}" y="${H*0.07}" width="${W*0.12}" height="${W*0.12}" fill="${a}"/>
+      <path d="M${W*0.84} ${H*0.085} l${W*0.018} ${W*0.04} ${W*0.042} 0 -${W*0.03} ${W*0.024} ${W*0.012} ${W*0.042} -${W*0.036} -${W*0.024} -${W*0.036} ${W*0.024} ${W*0.012} -${W*0.042} -${W*0.03} -${W*0.024} ${W*0.042} 0 z" fill="${bg}"/>
+      ${[[0.1,0.1],[0.9,0.9]].map(q=>cloud(W*q[0],H*q[1],W*0.07,a2)).join('')}`;
+    case 'concept':return `<rect x="0" y="${H*0.42}" width="${W}" height="${H*0.16}" fill="${a}" opacity=".12"/>
+      <circle cx="${vert?W*0.5:W*0.74}" cy="${vert?H*0.30:H*0.5}" r="${W*0.30}" fill="none" stroke="${fg}" stroke-width="${W*0.01}"/>
+      <line x1="${W*0.08}" y1="${H*0.5}" x2="${W*0.92}" y2="${H*0.5}" stroke="${a}" stroke-width="${W*0.012}"/>`;
+    case 'sym':{const cx=W*0.5,cy=vert?H*0.30:H*0.5;return `<line x1="0" y1="${H*0.5}" x2="${W}" y2="${H*0.5}" stroke="${mut}" stroke-width="${W*0.004}"/>
+      <circle cx="${cx}" cy="${cy}" r="${W*0.32}" fill="${a}" opacity=".9"/>
+      <circle cx="${cx}" cy="${cy}" r="${W*0.32}" fill="none" stroke="${a2}" stroke-width="${W*0.008}" opacity=".7"/>`;}
+    case 'bauhaus':{let g='';const pts=[[0.18,0.2,'#D1332B'],[0.8,0.25,'#1F5FA8'],[0.5,0.7,'#E3B23C']];
+      g+=`<rect x="0" y="0" width="${W*0.5}" height="${H*0.5}" fill="${mut}" opacity=".18"/>`;
+      g+=`<circle cx="${W*0.22}" cy="${H*0.24}" r="${W*0.10}" fill="${a}"/>`;
+      g+=`<rect x="${W*0.7}" y="${H*0.16}" width="${W*0.18}" height="${W*0.18}" fill="${a2}"/>`;
+      g+=`<path d="M${W*0.4} ${H*0.62} L${W*0.6} ${H*0.62} L${W*0.5} ${H*0.82} Z" fill="${mut}"/>`;return g;}
+    case 'deco':{let g=`<g stroke="${a}" stroke-width="${W*0.006}" fill="none" opacity=".85">`;
+      for(let i=1;i<=5;i++)g+=`<circle cx="${W*0.5}" cy="${vert?H*0.30:H*0.5}" r="${W*0.06*i}"/>`;
+      g+=`</g>`;
+      g+=`<path d="M${W*0.5} ${vert?H*0.04:H*0.18} L${W*0.62} ${vert?H*0.14:H*0.3} L${W*0.5} ${vert?H*0.24:H*0.42} L${W*0.38} ${vert?H*0.14:H*0.3} Z" fill="${a2}" opacity=".9"/>`;return g;}
+    case 'swiss':return `<rect x="${W*0.08}" y="${H*0.10}" width="${W*0.012}" height="${H*0.80}" fill="${fg}"/>
+      <circle cx="${vert?W*0.5:W*0.72}" cy="${vert?H*0.30:H*0.5}" r="${W*0.05}" fill="${a}"/>`;
+    case 'riso':return `<circle cx="${W*0.42}" cy="${vert?H*0.28:H*0.48}" r="${W*0.28}" fill="${a}" opacity=".75"/>
+      <circle cx="${W*0.50}" cy="${vert?H*0.32:H*0.52}" r="${W*0.28}" fill="${a2}" opacity=".55" style="mix-blend-mode:multiply"/>`;
+    case 'penguin':return `<rect x="${W*0.05}" y="${H*0.05}" width="${W*0.90}" height="${H*0.90}" fill="none" stroke="${a2}" stroke-width="${W*0.008}"/>
+      <rect x="${W*0.12}" y="${H*0.78}" width="${W*0.76}" height="${H*0.10}" fill="${a}" opacity=".9"/>
+      ${[[0.12,0.12],[0.88,0.12],[0.12,0.88],[0.88,0.88]].map(q=>`<circle cx="${W*q[0]}" cy="${H*q[1]}" r="${W*0.012}" fill="${a2}"/>`).join('')}`;
+    case 'vapor':{const cx=W*0.5,cy=H*0.5;let g=`<defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${a2}"/></linearGradient></defs>`;
+      g+=`<circle cx="${cx}" cy="${cy}" r="${W*0.26}" fill="url(#vg)"/>`;
+      g+=`<rect x="0" y="${H*0.62}" width="${W}" height="${H*0.38}" fill="${mut}" opacity=".4"/>`;
+      for(let i=1;i<8;i++)g+=`<line x1="0" y1="${H*0.62+i*H*0.05}" x2="${W}" y2="${H*0.62+i*H*0.05}" stroke="${a2}" stroke-width="2" opacity=".5"/>`;
+      g+=`<line x1="${cx}" y1="${H*0.62}" x2="${W*0.1}" y2="${H}" stroke="${a2}" stroke-width="2" opacity=".4"/>
+          <line x1="${cx}" y1="${H*0.62}" x2="${W*0.9}" y2="${H}" stroke="${a2}" stroke-width="2" opacity=".4"/>`;return g;}
+    default:return '';
+  }
+}
+function flower(cx,cy,r,f1,f2){let p='';for(let i=0;i<6;i++){const a=i*Math.PI/3;p+=`<circle cx="${cx+Math.cos(a)*r}" cy="${cy+Math.sin(a)*r}" r="${r*0.55}" fill="${f1}" opacity=".8"/>`;}return p+`<circle cx="${cx}" cy="${cy}" r="${r*0.4}" fill="${f2}"/>`;}
+function cloud(cx,cy,r,c){return `<g fill="none" stroke="${c}" stroke-width="${r*0.12}"><circle cx="${cx-r*0.55}" cy="${cy+r*0.15}" r="${r*0.5}"/><circle cx="${cx+r*0.55}" cy="${cy+r*0.15}" r="${r*0.5}"/><circle cx="${cx}" cy="${cy-r*0.35}" r="${r*0.58}"/></g>`;}
+
+/* 边框装饰 */
+function frame(kind,W,H,st){
+  const p=st.palette;const col=p.fg;
+  if(kind==='arch')return `<path d="M${W*0.08} ${H*0.92} L${W*0.08} ${H*0.34} Q${W*0.5} ${H*0.04} ${W*0.92} ${H*0.34} L${W*0.92} ${H*0.92}" fill="none" stroke="${p.a}" stroke-width="${W*0.012}"/>`;
+  if(kind==='border')return `<rect x="${W*0.05}" y="${H*0.05}" width="${W*0.90}" height="${H*0.90}" fill="none" stroke="${p.a}" stroke-width="${W*0.01}" rx="${W*0.01}"/>`;
+  if(kind==='line')return `<rect x="${W*0.06}" y="${H*0.05}" width="${W*0.88}" height="${H*0.90}" fill="none" stroke="${col}" stroke-width="${W*0.003}" opacity=".25"/>`;
+  return '';
+}
+
+/* 中文按字号换行 */
+function wrap(text,fs,avail){
+  const max=Math.max(2,Math.floor(avail/(fs*0.98)));const out=[];let line='';
+  for(const ch of String(text)){if(ch==='\n'){out.push(line);line='';continue;}line+=ch;if([...line].length>=max){out.push(line);line='';}}
+  if(line)out.push(line);return out;
+}
+function tspans(lines,x,y,fs,lh){return lines.map((ln,i)=>`<tspan x="${x}" y="${y+i*lh}">${esc(ln)}</tspan>`).join('');}
+
+/* 主入口：生成海报 SVG 字符串 */
+function renderPosterSVG(overStyle,overScene,overRatio){
+  const st=STYLES[overStyle||state.style], p={bg:st.bg,fg:st.fg,a:st.a,a2:st.a2,mut:st.mut};
+  st.palette=p;
+  const {w:W,h:H}=RATIOS[overRatio||state.ratio], c=state.copy;
+  const vert=H>=W;
+  const font=fontFor(st);
+  const disc = st.kind==='wash' ? st.a2 : st.a;
+  const iconCol = (st.kind==='wash'||st.bg==='#0E1A2B'||st.bg==='#15212E'||st.bg==='#1B1140'||st.bg==='#16324F')?'#FFFFFF':p.bg;
+  const label=SCENES[state.scene].name+' · '+SCENE_EN[state.scene];
+  const accentText = p.a==='#F2E9DC'||p.a==='#E8B520'? p.a2 : p.a;
+  const bodyLines=c.body.split('\n').filter(l=>l.trim());
+  let inner='';
+  // 纹理滤镜（印刷颗粒感）
+  const grain=`<filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="${W}" height="${H}" filter="url(#gr)" opacity="0.05"/>`;
+  if(vert){
+    const pad=W*0.10, fsS=W*0.044, fsB=W*0.036;
+    let fsT=W*0.112, lhT=fsT*1.22;
+    let tLines=wrap(c.title,fsT,W-pad*2);
+    while(tLines.length>3 && fsT>W*0.06){fsT*=0.9;lhT=fsT*1.22;tLines=wrap(c.title,fsT,W-pad*2);}
+    const cy=H*0.30, dr=W*0.255;
+    inner+=motif(st.kind,W,H,st,true);
+    inner+=`<text x="${W/2}" y="${pad+fsS*0.7}" font-size="${fsS}" fill="${p.fg}" text-anchor="middle" font-family="${font}" font-weight="700" letter-spacing="${W*0.004}">${esc(label)}</text>`;
+    inner+=`<circle cx="${W/2}" cy="${cy}" r="${dr}" fill="${disc}"/>`;
+    inner+=`<g transform="translate(${W/2-dr*0.72},${cy-dr*0.72}) scale(${dr*1.44/200})">${symbolIcon(state.scene,iconCol,p.bg)}</g>`;
+    const ty=cy+dr+fsT*0.95;
+    inner+=`<text x="${W/2}" y="${ty}" font-size="${fsT}" fill="${p.fg}" text-anchor="middle" font-family="${font}" font-weight="${st.weight}">${tspans(tLines,W/2,ty,fsT,lhT)}</text>`;
+    const sy=ty+tLines.length*lhT+fsS*1.1;
+    inner+=`<text x="${W/2}" y="${sy}" font-size="${fsS}" fill="${accentText}" text-anchor="middle" font-family="${font}" font-weight="700">${esc(c.sub)}</text>`;
+    if(bodyLines.length){
+      const cardY=H*0.74, cardH=Math.min(H*0.18,bodyLines.length*fsB*1.6+H*0.02);
+      inner+=`<rect x="${pad}" y="${cardY}" width="${W-pad*2}" height="${cardH}" rx="${W*0.02}" fill="${p.fg}" opacity="0.06"/>`;
+      inner+=`<text x="${pad+W*0.05}" y="${cardY+fsB*1.5}" font-size="${fsB}" fill="${p.fg}" font-family="${font}" font-weight="600">${bodyLines.map((l,i)=>`<tspan x="${pad+W*0.05}" dy="${i?fsB*1.55:0}">${esc(l)}</tspan>`).join('')}</text>`;
+    }
+    inner+=frame(st.frame,W,H,st);
+    inner+=`<text x="${W/2}" y="${H-pad*0.5}" font-size="${W*0.025}" fill="${p.fg}" text-anchor="middle" font-family="${font}" opacity=".6">示例图库匹配（非 AI 实时生成） · ${st.name}</text>`;
+  }else{
+    const pad=H*0.10, lx=pad, avail=W*0.52;
+    const fsS=H*0.042, fsB=H*0.034, lhB=fsB*1.5;
+    let tLines=wrap(c.title,H*0.10,avail);
+    const fsT=tLines.length>=2?H*0.095:H*0.125, lhT=fsT*1.15;
+    inner+=motif(st.kind,W,H,st,false);
+    let y=pad+fsS;
+    inner+=`<text x="${lx}" y="${y}" font-size="${fsS}" fill="${p.fg}" font-family="${font}" font-weight="700" letter-spacing="${H*0.004}">${esc(label)}</text>`;
+    y+=H*0.04+fsT;
+    inner+=`<text x="${lx}" y="${y}" font-size="${fsT}" fill="${p.fg}" font-family="${font}" font-weight="${st.weight}">${tspans(tLines,lx,y,fsT,lhT)}</text>`;
+    y+=(tLines.length-1)*lhT+(tLines.length===1?fsT*0.7:fsS*1.4);
+    inner+=`<text x="${lx}" y="${y}" font-size="${fsS}" fill="${accentText}" font-family="${font}" font-weight="700">${esc(c.sub)}</text>`;
+    if(bodyLines.length){
+      y+=H*0.06;
+      const cardTop=y, cardH=fsB*1.1+bodyLines.length*lhB;
+      inner+=`<rect x="${lx-pad*0.4}" y="${cardTop-fsB*0.2}" width="${avail+pad*0.7}" height="${cardH}" rx="${H*0.02}" fill="${p.fg}" opacity="0.06"/>`;
+      inner+=`<text x="${lx}" y="${cardTop+fsB*0.9}" font-size="${fsB}" fill="${p.fg}" font-family="${font}" font-weight="600">${bodyLines.map((l,i)=>`<tspan x="${lx}" dy="${i?lhB:0}">${esc(l)}</tspan>`).join('')}</text>`;
+    }
+    const cx=W*0.76, cy=H*0.52, dr=H*0.30;
+    inner+=`<circle cx="${cx}" cy="${cy}" r="${dr}" fill="${disc}"/>`;
+    inner+=`<g transform="translate(${cx-dr*0.72},${cy-dr*0.72}) scale(${dr*1.44/200})">${symbolIcon(state.scene,iconCol,p.bg)}</g>`;
+    inner+=frame(st.frame,W,H,st);
+    inner+=`<text x="${lx}" y="${H-pad*0.4}" font-size="${H*0.026}" fill="${p.fg}" font-family="${font}" opacity=".6">示例图库匹配（非 AI 实时生成） · ${st.name}</text>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="${font}">
+    <rect width="${W}" height="${H}" fill="${p.bg}"/>${inner}${grain}</svg>`;
+}
+
+/* ---------- 结果渲染 ---------- */
+function syncFromDOM(){
+  if(!state.copy)return;
+  state.copy.title=$('outTitle').textContent.trim();
+  state.copy.sub=$('outSub').textContent.trim();
+  state.copy.body=$('outBody').textContent.trim();
+  state.copy.scene=$('outScene').textContent.trim();
+}
+function drawPoster(){
+  $('posterSvg').innerHTML=renderPosterSVG();
+  $('stageMeta').textContent=`${SCENES[state.scene].name} · ${STYLES[state.style].name} · ${RATIOS[state.ratio].lab}`;
+}
+function showResult(){
+  $('posterEmpty').style.display='none';
+  $('posterSvg').style.display='block';
+  $('copyPanel').style.display='block';
+  $('compareBtn').disabled=false;$('saveBtn').disabled=false;
+  $('outTitle').textContent=state.copy.title;
+  $('outSub').textContent=state.copy.sub;
+  $('outBody').textContent=state.copy.body;
+  $('outScene').textContent=state.copy.scene;
+  drawPoster();
+}
+$('genBtn').onclick=()=>{
+  hideAlerts();
+  const r=validate();
+  if(!r.ok){showAlert($('errBox'),r.msg);state.copy=null;
+    $('posterEmpty').style.display='block';$('posterSvg').style.display='none';$('copyPanel').style.display='none';
+    $('compareBtn').disabled=true;$('saveBtn').disabled=true;return;}
+  state.v=r.v;state.copy=generateCopy(r.v,r.miss);
+  if(r.miss.length)showAlert($('warnBox'),`⚠ ${r.miss.join('、')}待定，请补充；说明文字中已先标注「待定」，不会替你编造。`);
+  showResult();saveHistory(true);
+  toast('已生成海报方案：可编辑文案、换风格或导出');
+};
+function showAlert(box,html){box.innerHTML=html;box.classList.add('show');}
+
+$('resetBtn').onclick=()=>{
+  state.copy=null;state.v={};hideAlerts();renderForm();
+  $('posterEmpty').style.display='block';$('posterSvg').style.display='none';$('copyPanel').style.display='none';
+  $('compareBtn').disabled=true;$('saveBtn').disabled=true;$('stageMeta').textContent='未生成';
+};
+$('saveBtn').onclick=()=>{if(state.copy){syncFromDOM();saveHistory(false);}};
+$('parseBtn').onclick=parsePrompt;
+
+/* ---------- 风格对比 ---------- */
+$('compareBtn').onclick=()=>{
+  if(!state.copy)return;
+  const ids=Object.keys(STYLES);
+  const cur=state.style;
+  const others=ids.filter(i=>i!==cur);
+  const pick=[cur,...others.slice(0,3)];
+  $('compareGrid').innerHTML=pick.map(id=>{
+    const st=STYLES[id];
+    return `<div class="cmp" data-style="${id}"><div class="ct">${renderPosterSVG(id)}</div>
+      <div class="cm"><span><span class="nm">${st.name}</span> <span class="en">${st.en}</span></span>
+      ${id===cur?'<span class="pill yes">当前</span>':''}</div></div>`;
+  }).join('');
+  $('compareModal').classList.add('show');
+  $('compareGrid').querySelectorAll('.cmp').forEach(el=>el.onclick=()=>{
+    state.style=el.dataset.style;renderStylePick();drawPoster();closeCompare();toast(`已切换至「${STYLES[state.style].name}」`);
+  });
+};
+function closeCompare(){$('compareModal').classList.remove('show');}
+$('compareModal').addEventListener('click',e=>{if(e.target.id==='compareModal')closeCompare();});
+
+/* ---------- 导出 ---------- */
+function svgToCanvas(svg,cb){
+  const {w,h}=RATIOS[state.ratio];
+  const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+  const url=URL.createObjectURL(blob),img=new Image();
+  img.onload=()=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+    const ctx=cv.getContext('2d');ctx.drawImage(img,0,0,w,h);URL.revokeObjectURL(url);cb(cv);};
+  img.onerror=()=>{alert('导出失败：请使用 Edge 或 Chrome 浏览器重试。');URL.revokeObjectURL(url);};
+  img.src=url;
+}
+function fname(ext){return `海报_${state.copy.title.slice(0,12)}_${state.ratio.replace(':','x')}.${ext}`;}
+$('exportPng').onclick=()=>{
+  if(!state.copy){toast('还没有生成的方案，请先点「生成海报方案」');return;}  // 未生成时给出明确提示，不再静默
+  syncFromDOM();
+  svgToCanvas(renderPosterSVG(),cv=>cv.toBlob(png=>{
+    const a=document.createElement('a');a.href=URL.createObjectURL(png);a.download=fname('png');
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    toast('已导出 PNG，请到浏览器下载目录查看');
+  },'image/png'));
+};
+$('exportSvg').onclick=()=>{
+  if(!state.copy){toast('还没有生成的方案，请先点「生成海报方案」');return;}
+  syncFromDOM();
+  const svg=renderPosterSVG();const blob=new Blob([svg],{type:'image/svg+xml;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname('svg');
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast('已导出 SVG，请到浏览器下载目录查看');
+};
+
+/* ---------- localStorage 历史 ---------- */
+function loadStore(){try{return JSON.parse(localStorage.getItem(HKEY)||'[]');}catch(e){return [];}}
+function writeStore(a){try{localStorage.setItem(HKEY,JSON.stringify(a.slice(0,50)));}catch(e){alert('本地存储不可用，历史无法保存（可能处于隐私模式）。');}}
+function saveHistory(silent){
+  if(!state.copy)return;
+  syncFromDOM();
+  const rec={id:Date.now(),ts:new Date().toLocaleString('zh-CN'),
+    scene:state.scene,sceneName:SCENES[state.scene].name,
+    styleId:state.style,styleName:STYLES[state.style].name,ratio:state.ratio,
+    inputs:Object.assign({},state.v),copy:Object.assign({},state.copy),svg:renderPosterSVG()};
+  const a=loadStore();a.unshift(rec);writeStore(a);updateBadge();
+  if(!silent)toast('已存入历史');
+  if($('page-history').classList.contains('active'))renderHistory();
+}
+function updateBadge(){const n=loadStore().length,b=$('histBadge');b.textContent=n;b.style.display=n?'inline-block':'none';}
+let toastTimer;
+function toast(msg){
+  let t=$('toast');if(!t){t=document.createElement('div');t.id='toast';t.className='toast';document.body.appendChild(t);}
+  t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),1800);
+}
+function loadRecord(id){
+  const rec=loadStore().find(x=>x.id===id);if(!rec)return;
+  state.scene=rec.scene;state.style=rec.styleId;state.ratio=rec.ratio;
+  state.v=rec.inputs||{};state.copy=Object.assign({},rec.copy);
+  renderScenePick();renderForm(state.v);renderRatioRow();applyRecKeep();hideAlerts();showResult();go('workshop');toast('已载入历史记录');
+}
+function applyRecKeep(){renderStylePick();}
+function deleteRecord(id){if(!confirm('确定删除这条历史记录吗？'))return;writeStore(loadStore().filter(x=>x.id!==id));updateBadge();renderHistory();}
+function exportRecord(id){
+  const r=loadStore().find(x=>x.id===id);if(!r)return;
+  const {w,h}=RATIOS[r.ratio];const blob=new Blob([r.svg],{type:'image/svg+xml;charset=utf-8'});
+  const url=URL.createObjectURL(blob),img=new Image();
+  img.onload=()=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);
+    URL.revokeObjectURL(url);cv.toBlob(png=>{const a=document.createElement('a');a.href=URL.createObjectURL(png);
+      a.download=`海报_${r.copy.title.slice(0,12)}_${r.ratio.replace(':','x')}.png`;document.body.appendChild(a);a.click();a.remove();},'image/png');};
+  img.src=url;
+}
+$('clearHistBtn').onclick=()=>{if(loadStore().length&&confirm('确定清空全部历史记录吗？此操作不可恢复。')){writeStore([]);updateBadge();renderHistory();toast('历史已清空');}};
+
+function renderHistory(){
+  const a=loadStore(),box=$('histList');
+  if(!a.length){box.innerHTML='<div class="empty-tip">还没有历史记录。去「工坊」生成第一版方案吧。</div>';return;}
+  box.innerHTML='<div class="hist-grid">'+a.map(r=>`
+    <div class="card hist-card">
+      <div class="thumb">${r.svg}</div>
+      <div class="meta">${esc(r.copy.title)}</div>
+      <div class="time">${r.sceneName} · ${r.styleName} · ${esc(r.ratio)}<br>${esc(r.ts)}</div>
+      <div class="acts">
+        <button class="btn ghost sm" onclick="loadRecord(${r.id})">载入</button>
+        <button class="btn ghost sm" onclick="exportRecord(${r.id})">导出</button>
+        <button class="btn ghost sm" onclick="deleteRecord(${r.id})">删除</button>
+      </div>
+    </div>`).join('')+'</div>';
+}
+
+/* ---------- 灵感画廊 ---------- */
+const PRESETS=[
+  {scene:'book',style:'chip-kidd',ratio:'9:16',inputs:{title:'三体',author:'刘慈欣',tagline:'给岁月以文明',series:'科幻经典文库'}},
+  {scene:'movie',style:'olly-moss',ratio:'9:16',inputs:{title:'花样年华',star:'王家卫',release:'2000',genre:'爱情 / 剧情'}},
+  {scene:'album',style:'deco',ratio:'1:1',inputs:{title:'夜的第七章',artist:'周杰伦',year:'2006',track:'夜曲'}},
+  {scene:'club',style:'guochao',ratio:'3:4',inputs:{title:'摄影社秋季招新',time:'10月15日 18:30',place:'学生活动中心301',slogan:'用镜头记录青春',target:'全体在校同学'}},
+  {scene:'social',style:'wes',ratio:'21:9',inputs:{title:'秋天一定要去的 5 个地方',subtitle:'附超全攻略',account:'旅行日记',date:'2026.10'}},
+  {scene:'lecture',style:'swiss',ratio:'3:4',inputs:{title:'人工智能的过去与未来',speaker:'张教授',time:'10月18日 19:00',place:'图书馆报告厅',org:'计算机学院'}},
+  {scene:'contest',style:'bauhaus',ratio:'9:16',inputs:{title:'校园程序设计大赛',deadline:'10月20日 24:00',time:'10月25日 全天',place:'实训楼机房',prize:'一等奖 1 名，奖金 1000 元'}},
+  {scene:'book',style:'penguin',ratio:'1:1',inputs:{title:'人间词话',author:'王国维',series:'经典重读'}}
+];
+function renderGallery(){
+  const box=$('gallery');
+  box.innerHTML=PRESETS.map((p,i)=>{
+    const cp=generateCopyFor(p.inputs,p.scene);
+    const savedScene=state.scene, savedCopy=state.copy;
+    state.scene=p.scene; state.copy=cp;
+    const svg=renderPosterSVG(p.style,null,p.ratio);
+    state.scene=savedScene; state.copy=savedCopy;
+    const st=STYLES[p.style],sc=SCENES[p.scene];
+    return `<div class="gal-card"><div class="thumb">${svg}</div>
+      <div class="meta"><div class="t serif">${esc(cp.title)}</div>
+      <div class="s">${sc.name} · ${st.name} · ${RATIOS[p.ratio].lab}</div>
+      <div class="use"><button class="btn ghost sm" data-i="${i}">载入工坊</button></div></div></div>`;
+  }).join('');
+  box.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{
+    const p=PRESETS[+b.dataset.i];
+    state.scene=p.scene;state.style=p.style;state.ratio=p.ratio;
+    state.v=p.inputs;state.copy=generateCopyFor(p.inputs,p.scene);
+    renderScenePick();renderForm(p.inputs);renderRatioRow();renderStylePick();hideAlerts();showResult();go('workshop');
+    toast('已载入示例，可继续编辑');
+  });
+}
+function generateCopyFor(v,sc){
+  const prev=state.scene;state.scene=sc;
+  const r={ok:true,v,miss:[]};const c=generateCopy(v,[]);
+  state.scene=prev;return c;
+}
+
+/* ---------- 测试对照表 ---------- */
+const TESTS=[
+  {n:'招新·成功（全字段）',sc:'club',kind:'ok',fill:{title:'摄影社秋季招新',time:'10月15日18:30',place:'学生活动中心301',slogan:'用镜头记录青春',target:'全体在校同学'},copy:'主标题=所填主题；副标题=标语；说明含时间、地点、招新对象',img:'招新配图含扩音器/星星符号，配色随风格',exp:'成功生成，无红/黄提示，历史列表新增 1 条'},
+  {n:'招新·失败（主题为空）',sc:'club',kind:'err',fill:{time:'10月15日18:30',place:'学生活动中心301'},copy:'不生成任何文案',img:'不生成配图',exp:'红色报错「标题不能为空，请填写后重试」'},
+  {n:'招新·失败（标题超长）',sc:'club',kind:'err',fill:{title:'摄影社秋季招新啦欢迎各位新老同学踊跃报名参加一起拍照记录美好校园生活呀',time:'10月15日18:30',place:'学生活动中心301'},copy:'不生成任何文案',img:'不生成配图',exp:'红色报错「标题不能超过 30 字」并拒绝生成'},
+  {n:'招新·缺时间地点',sc:'club',kind:'warn',fill:{title:'摄影社秋季招新'},copy:'说明文字时间、地点位置标注「待定」',img:'正常匹配招新配图',exp:'黄色提示「时间、地点待定，请补充」，仍生成但不编造'},
+  {n:'讲座·成功（全字段）',sc:'lecture',kind:'ok',fill:{title:'人工智能的过去与未来',speaker:'张教授',time:'10月18日19:00',place:'图书馆报告厅',org:'计算机学院'},copy:'含主讲人、时间、地点、主办单位四项',img:'讲座配图含书本/灯泡符号',exp:'成功生成，信息完整，历史 +1'},
+  {n:'比赛·成功（全字段）',sc:'contest',kind:'ok',fill:{title:'校园程序设计大赛',deadline:'10月20日24:00',time:'10月25日全天',place:'实训楼机房',prize:'一等奖1名，奖金1000元'},copy:'含报名截止、比赛时间、地点、奖项',img:'比赛配图含奖杯/旗帜符号',exp:'成功生成，信息完整，历史 +1'},
+  {n:'换风格·图仍匹配',sc:'club',kind:'ok',fill:{title:'摄影社秋季招新',time:'10月15日18:30',place:'学生活动中心301'},copy:'文案保持不变',img:'切换 14 种风格后扩音器主体不变，仅配色/构图变化，来源标注仍在',exp:'一键换风格即时重绘，画面描述同步更新'},
+  {n:'书籍封面·概念派',sc:'book',kind:'ok',fill:{title:'三体',author:'刘慈欣',tagline:'给岁月以文明',series:'科幻经典文库'},copy:'副标题=作者；荐语与丛书留位',img:'书籍配图含抽象符号，概念派黑白加红',exp:'成功生成书籍封面，历史 +1'}
+];
+function renderTests(){
+  const tag={ok:'<span class="pill free">成功</span>',err:'<span class="pill no">失败路径</span>',warn:'<span class="pill wait">缺字段提示</span>'};
+  $('testTable').innerHTML=
+    '<colgroup><col style="width:4%"><col style="width:15%"><col style="width:23%"><col style="width:22%"><col style="width:22%"><col style="width:14%"></colgroup>'+
+    '<thead><tr><th>#</th><th>测试场景</th><th>输入要点</th><th>文案是否覆盖（预期）</th><th>图是否匹配（预期）</th><th>操作 / 预期</th></tr></thead><tbody>'+
+    TESTS.map((t,i)=>`<tr>
+      <td>${i+1}</td><td>${tag[t.kind]}<br><b>${t.n}</b></td>
+      <td>${Object.entries(t.fill).map(([k,v])=>`${k==='title'?'标题':k}：${v?'「'+esc(v)+'」':'（留空）'}`).join('<br>')}</td>
+      <td>${t.copy}</td><td>${t.img}</td>
+      <td style="font-size:12px">${t.exp}<br><button class="btn ghost sm" style="margin-top:7px" data-i="${i}">载入此用例</button></td>
+    </tr>`).join('')+'</tbody>';
+  $('testTable').querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{
+    const t=TESTS[+b.dataset.i];state.scene=t.sc;renderScenePick();renderForm(t.fill);applyRec();hideAlerts();go('workshop');toast('已载入用例，请点击「生成海报方案」核对');
+  });
+}
+
+/* ---------- 渠道登记表 ---------- */
+const CHANNELS=[
+  ['内置示例图库（程序化 SVG）','本地兜底','free','是 · 可用','无需密钥（随网页本地运行）'],
+  ['即梦 AI 文生图','在线生图','wait','待申请 / 不稳定','本机环境变量 POSTER_IMG_API_KEY，不进仓库、不进截图'],
+  ['豆包 / 通义万相','在线生图','wait','待评估','本机环境变量，不入库、不入截图'],
+  ['Google Gemini 图像','在线生图','no','本期不可用（需外网/付费）','本机环境变量；本期不接入'],
+  ['Midjourney','在线生图','no','不采用（付费）','—— 不把付费大额生图当必做']
+];
+const pillCls={free:'free',wait:'wait',no:'no'},pillTxt={free:'免费',wait:'有免费额度',no:'付费'};
+function renderChannels(){
+  $('channelTable').innerHTML=
+    '<colgroup><col style="width:22%"><col style="width:12%"><col style="width:13%"><col style="width:21%"><col style="width:32%"></colgroup>'+
+    '<thead><tr><th>渠道名称</th><th>类型</th><th>是否免费</th><th>当前是否可用</th><th>密钥存放方式</th></tr></thead><tbody>'+
+    CHANNELS.map(c=>`<tr><td><b>${c[0]}</b></td><td>${c[1]}</td>
+      <td><span class="pill ${pillCls[c[2]]}">${pillTxt[c[2]]}</span></td>
+      <td>${c[3].includes('可用')&&!c[3].includes('不')?`<span class="pill yes">${c[3]}</span>`:`<span class="pill ${c[3].includes('待')?'wait':'no'}">${c[3]}</span>`}</td>
+      <td style="font-size:12.5px">${c[4]}</td></tr>`).join('')+'</tbody>';
+}
+
+/* ---------- 使用说明 ---------- */
+const SELF=[
+  '双击项目文件夹中的 <b>index.html</b>，用 Edge/Chrome 打开，页面正常显示并默认进入「工坊」。',
+  '<b>成功路径</b>：选「社团招新」，填标题「摄影社秋季招新」、时间「10月15日18:30」、地点「学生活动中心301」，点生成 → 出现四项文案与配图，配图下方有来源标注，历史计数 +1。',
+  '<b>失败路径</b>：清空标题直接点生成 → 出现红色报错且不产生任何结果；标题超过字数同样被红色拒绝。',
+  '<b>缺字段与持久化</b>：只填标题点生成 → 黄色提示且文案标「待定」；再试切换风格、导出 PNG/SVG；按 F5 刷新后进入「历史回看」，记录仍在。'
+];
+const MUST=['七种场景：社团招新、学术讲座、比赛宣传、书籍封面、专辑封面、电影海报、社媒封面，各有固定字段与画面基调',
+  '输入要点生成主标题、副标题、说明文字、画面描述四项，结果页四项可直接编辑',
+  '本期无免费实时生图渠道，由内置示例图库按"场景 + 风格"匹配，页面注明「示例图库匹配（非 AI 实时生成）」',
+  '每次生成的输入、文案、配图、时间存入 localStorage，可回看、关闭重开仍在',
+  '缺时间/地点时黄色提示并在文案中标注「待定」，绝不编造',
+  '标题为空或超过字数时红色报错并拒绝生成',
+  '「输入要点→文案覆盖→图匹配」对照表 ≥ 8 条，可在「对照表」页一键载入',
+  '生图渠道登记表记录名称/免费/可用/密钥存放，密钥只放本机环境变量'];
+const NOTDO=['生成真人肖像','冒充校名校徽官方','微调模型','把付费大额生图当必做','爬取素材库'];
+function renderGuide(){
+  $('selfCheck').innerHTML=SELF.map(s=>`<li>${s}</li>`).join('');
+  $('mustList').innerHTML=MUST.map(m=>`<li>${m}</li>`).join('');
+  $('notdoList').innerHTML=NOTDO.map(x=>`<span class="pill no">${x}</span>`).join('');
+}
+
+/* ---------- 初始化 ---------- */
+renderScenePick();renderForm();applyRec();renderStylePick();renderRatioRow();
+renderTests();renderChannels();renderGuide();updateBadge();
+</script>
+</body>
+</html>

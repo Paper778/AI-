@@ -1,0 +1,78 @@
+/* AI海报工坊 - 样式（首次运行版） */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft YaHei", sans-serif;
+  background: #f4f6f9;
+  color: #222;
+  padding: 20px;
+}
+header { text-align: center; margin-bottom: 20px; }
+.subtitle { color: #666; margin-top: 6px; }
+
+main {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.panel {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  flex: 1;
+  min-width: 320px;
+}
+.panel h2 { font-size: 18px; margin-bottom: 14px; color: #1a5fb4; }
+
+label { display: block; margin: 12px 0 4px; font-weight: bold; font-size: 14px; }
+input, select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+button {
+  margin-top: 16px;
+  width: 100%;
+  padding: 10px;
+  background: #1a5fb4;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+}
+button:hover { background: #155090; }
+
+.error { color: #d0342c; margin-top: 10px; font-weight: bold; }
+.warn { color: #b06000; margin-top: 6px; }
+.placeholder { color: #999; }
+
+/* 结果区 */
+#result h3 { margin: 12px 0 4px; font-size: 15px; color: #333; }
+#result textarea, #result .copy-text {
+  width: 100%;
+  padding: 8px;
+  border: 1px dashed #bbb;
+  border-radius: 6px;
+  background: #fafbfc;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+#result img { max-width: 100%; border-radius: 8px; margin-top: 8px; }
+.note { color: #b06000; font-size: 13px; margin-top: 4px; }
+
+/* 历史 */
+.history { max-width: 1100px; margin: 20px auto 0; }
+.history details {
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  background: #fafbfc;
+}
+.history summary { cursor: pointer; font-weight: bold; }
+.history .detail-body { margin-top: 8px; font-size: 14px; color: #444; }

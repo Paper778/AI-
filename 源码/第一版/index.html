@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI海报工坊（首次运行版）</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>AI 海报工坊</h1>
+    <p class="subtitle">输入活动要点 → 生成海报文案与画面描述 → 示例图库出图</p>
+  </header>
+
+  <main>
+    <!-- 左：输入区 -->
+    <section class="panel">
+      <h2>第一步：输入活动要点</h2>
+      <label>活动主题（必填）</label>
+      <input type="text" id="theme" placeholder="例如：摄影社秋季招新">
+
+      <label>时间</label>
+      <input type="text" id="time" placeholder="例如：10月15日 18:30（可留空）">
+
+      <label>地点</label>
+      <input type="text" id="place" placeholder="例如：学生活动中心301（可留空）">
+
+      <label>标语（选填）</label>
+      <input type="text" id="slogan" placeholder="例如：用镜头记录青春">
+
+      <label>选择模板</label>
+      <select id="tpl">
+        <option value="招新">社团招新（活力橙）</option>
+        <option value="讲座">学术讲座（沉静蓝）</option>
+        <option value="比赛">比赛宣传（热血红）</option>
+      </select>
+
+      <button id="btn">生成海报方案</button>
+      <p id="error" class="error"></p>
+      <p id="warn" class="warn"></p>
+    </section>
+
+    <!-- 右：结果区 -->
+    <section class="panel">
+      <h2>第二步：查看生成结果（可编辑）</h2>
+      <div id="result">
+        <p class="placeholder">← 填写左侧要点后点击「生成海报方案」</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 历史记录 -->
+  <section class="panel history">
+    <h2>生成历史（保存在本机浏览器，重启后仍在）</h2>
+    <div id="historyList"><p class="placeholder">暂无记录</p></div>
+  </section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
