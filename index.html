@@ -993,7 +993,7 @@ function saveHistory(silent){
   syncFromDOM();
   const rec={id:Date.now(),ts:new Date().toLocaleString('zh-CN'),
     scene:state.scene,sceneName:SCENES[state.scene].name,
-    styleId:state.style,styleName:STYLES[state.style].name,ratio:state.ratio,
+    styleId:state.style,styleNm:STYLES[state.style].name,ratio:state.ratio,
     inputs:Object.assign({},state.v),copy:Object.assign({},state.copy),svg:renderPosterSVG()};
   const a=loadStore();a.unshift(rec);writeStore(a);updateBadge();
   if(!silent)toast('已存入历史');
