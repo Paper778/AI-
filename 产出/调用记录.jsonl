@@ -1,0 +1,3 @@
+{"time":"2026/12/3 13:27:11","tool":"gen_poster","params":{"scene":"club","style":"guochao","ratio":"9:16","title":"田径队招新","out":"产出/海报_田径队招新_9x16.svg","list":false},"result":"ok:产出\\海报_田径队招新_9x16.svg"}
+{"time":"2026/12/3 13:27:11","tool":"gen_poster","params":{"scene":"club","style":"guochao","ratio":"9:16","title":"测试","out":"C:\\Users\\cocoo\\Desktop\\秘密.txt","list":false},"result":"denied:输出路径越界（必须在 产出/ 目录内且为 .svg）"}
+{"time":"2026/12/3 13:27:11","tool":"gen_poster","params":{"scene":"club","style":"guochao","ratio":"7:3","title":"测试","out":"产出/坏.svg","list":false},"result":"denied:画幅不在登记范围"}
