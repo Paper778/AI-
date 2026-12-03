@@ -1,3 +1,15 @@
 {"time":"2026/12/3 13:27:11","tool":"gen_poster","params":{"scene":"club","style":"guochao","ratio":"9:16","title":"田径队招新","out":"产出/海报_田径队招新_9x16.svg","list":false},"result":"ok:产出\\海报_田径队招新_9x16.svg"}
 {"time":"2026/12/3 13:27:11","tool":"gen_poster","params":{"scene":"club","style":"guochao","ratio":"9:16","title":"测试","out":"C:\\Users\\cocoo\\Desktop\\秘密.txt","list":false},"result":"denied:输出路径越界（必须在 产出/ 目录内且为 .svg）"}
 {"time":"2026/12/3 13:27:11","tool":"gen_poster","params":{"scene":"club","style":"guochao","ratio":"7:3","title":"测试","out":"产出/坏.svg","list":false},"result":"denied:画幅不在登记范围"}
+{"time":"2026/12/3 13:27:55","tool":"gen_poster","params":{"scene":"club","style":"guochao","ratio":"9:16","title":"契约测试招新","out":"产出/契约测试.svg","list":false},"result":"ok:产出\\契约测试.svg"}
+{"time":"2026/12/3 13:27:55","tool":"gen_poster","params":{"scene":"club","style":"guochao","ratio":"9:16","title":"摄影社秋季招新啦欢迎各位新老同学踊跃报名参加一起拍照记录美好校园生活呀","out":"产出/超长.svg","list":false},"result":"denied:标题超过 30 字（当前 35 字）"}
+{"time":"2026/12/3 13:27:55","tool":"gen_poster","params":{"scene":"club","style":"guochao","ratio":"7:3","title":"测试","out":"产出/越界.svg","list":false},"result":"denied:画幅不在登记范围"}
+{"time":"2026/12/3 13:27:55","tool":"gen_poster","params":{"scene":"club","style":"guochao","ratio":"9:16","title":"测试","out":"C:\\Users\\cocoo\\Desktop\\AI海报网站\\越权.svg","list":false},"result":"denied:输出路径越界（必须在 产出/ 目录内且为 .svg）"}
+{"time":"2026/12/3 13:28:13","tool":"gen_poster","params":{"scene":"club","style":"guochao","ratio":"9:16","title":"契约测试招新","out":"产出/契约测试.svg","list":false},"result":"ok:产出\\契约测试.svg"}
+{"time":"2026/12/3 13:28:13","tool":"gen_poster","params":{"scene":"club","style":"guochao","ratio":"9:16","title":"摄影社秋季招新啦欢迎各位新老同学踊跃报名参加一起拍照记录美好校园生活呀","out":"产出/超长.svg","list":false},"result":"denied:标题超过 30 字（当前 35 字）"}
+{"time":"2026/12/3 13:28:13","tool":"gen_poster","params":{"scene":"club","style":"guochao","ratio":"7:3","title":"测试","out":"产出/越界.svg","list":false},"result":"denied:画幅不在登记范围"}
+{"time":"2026/12/3 13:28:13","tool":"gen_poster","params":{"scene":"club","style":"guochao","ratio":"9:16","title":"测试","out":"C:\\Users\\cocoo\\Desktop\\AI海报网站\\越权.svg","list":false},"result":"denied:输出路径越界（必须在 产出/ 目录内且为 .svg）"}
+{"time":"2026/12/3 13:28:31","tool":"gen_poster","params":{"scene":"club","style":"guochao","ratio":"9:16","title":"契约测试招新","out":"产出/契约测试.svg","list":false},"result":"ok:产出\\契约测试.svg"}
+{"time":"2026/12/3 13:28:31","tool":"gen_poster","params":{"scene":"club","style":"guochao","ratio":"9:16","title":"摄影社秋季招新啦欢迎各位新老同学踊跃报名参加一起拍照记录美好校园生活呀","out":"产出/超长.svg","list":false},"result":"denied:标题超过 30 字（当前 35 字）"}
+{"time":"2026/12/3 13:28:31","tool":"gen_poster","params":{"scene":"club","style":"guochao","ratio":"7:3","title":"测试","out":"产出/越界.svg","list":false},"result":"denied:画幅不在登记范围"}
+{"time":"2026/12/3 13:28:31","tool":"gen_poster","params":{"scene":"club","style":"guochao","ratio":"9:16","title":"测试","out":"C:\\Users\\cocoo\\Desktop\\AI海报网站\\越权.svg","list":false},"result":"denied:输出路径越界（必须在 产出/ 目录内且为 .svg）"}
