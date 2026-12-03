@@ -1009,14 +1009,18 @@ function toast(msg){
 }
 function loadRecord(id){
   const rec=loadStore().find(x=>x.id===id);if(!rec)return;
-  state.scene=rec.scene;state.style=rec.styleId;state.ratio=rec.ratio;
-  state.v=rec.inputs||{};state.copy=Object.assign({},rec.copy);
-  renderScenePick();renderForm(state.v);renderRatioRow();applyRecKeep();hideAlerts();showResult();go('workshop');toast('已载入历史记录');
+  state.scene=SCENES[rec.scene]?rec.scene:'club';
+  state.style=STYLES[rec.styleId]?rec.styleId:'guochao';
+  state.ratio=RATIOS[rec.ratio]?rec.ratio:'9:16';
+  state.v=rec.inputs||{};state.copy=Object.assign({title:'',sub:'',body:'',scene:''},rec.copy||{});
+  renderScenePick();renderForm(state.v);renderRatioRow();applyRecKeep();hideAlerts();showResult();go('workshop');
+  toast(rec.copy?'已载入历史记录':'记录不完整，已载入可用的部分');
 }
 function applyRecKeep(){renderStylePick();}
 function deleteRecord(id){if(!confirm('确定删除这条历史记录吗？'))return;writeStore(loadStore().filter(x=>x.id!==id));updateBadge();renderHistory();}
 function exportRecord(id){
   const r=loadStore().find(x=>x.id===id);if(!r)return;
+  if(!r.svg||!RATIOS[r.ratio]||!r.copy||!r.copy.title){toast('该记录已损坏，无法导出');return;}
   const {w,h}=RATIOS[r.ratio];const blob=new Blob([r.svg],{type:'image/svg+xml;charset=utf-8'});
   const url=URL.createObjectURL(blob),img=new Image();
   img.onload=()=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);
@@ -1029,17 +1033,21 @@ $('clearHistBtn').onclick=()=>{if(loadStore().length&&confirm('确定清空全�
 function renderHistory(){
   const a=loadStore(),box=$('histList');
   if(!a.length){box.innerHTML='<div class="empty-tip">还没有历史记录。去「工坊」生成第一版方案吧。</div>';return;}
-  box.innerHTML='<div class="hist-grid">'+a.map(r=>`
+  box.innerHTML='<div class="hist-grid">'+a.map(r=>{
+    const t=(r.copy&&r.copy.title)?r.copy.title:'（标题缺失）';
+    const th=r.svg||'<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#999;font-size:12px">配图缺失</div>';
+    const meta=`${r.sceneName||'（场景缺失）'} · ${r.styleName||'（风格缺失）'} · ${r.ratio||'画幅缺失'}`;
+    return `
     <div class="card hist-card">
-      <div class="thumb">${r.svg}</div>
-      <div class="meta">${esc(r.copy.title)}</div>
-      <div class="time">${r.sceneName} · ${r.styleName} · ${esc(r.ratio)}<br>${esc(r.ts)}</div>
+      <div class="thumb">${th}</div>
+      <div class="meta">${esc(t)}</div>
+      <div class="time">${meta}<br>${esc(r.ts||'')}</div>
       <div class="acts">
         <button class="btn ghost sm" onclick="loadRecord(${r.id})">载入</button>
         <button class="btn ghost sm" onclick="exportRecord(${r.id})">导出</button>
         <button class="btn ghost sm" onclick="deleteRecord(${r.id})">删除</button>
       </div>
-    </div>`).join('')+'</div>';
+    </div>`;}).join('')+'</div>';
 }
 
 /* ---------- 灵感画廊 ---------- */
