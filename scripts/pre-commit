@@ -1,0 +1,4 @@
+#!/bin/sh
+# 提交前钩子：范围检查 + 密钥扫描 + 冒烟 + 契约，任一失败即以非 0 退出，中止提交
+# 安装：bash scripts/install-hooks.sh
+node scripts/gate.js
