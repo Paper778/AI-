@@ -967,7 +967,8 @@ function svgToCanvas(svg,cb){
   img.onerror=()=>{alert('导出失败：请使用 Edge 或 Chrome 浏览器重试。');URL.revokeObjectURL(url);};
   img.src=url;
 }
-function fname(ext){return `海报_${state.copy.title.slice(0,12)}_${state.ratio.replace(':','x')}.${ext}`;}
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes());}
+function fname(ext){return `海报_${state.copy.title.slice(0,12)}_${state.ratio.replace(':','x')}_${stamp()}.${ext}`;}
 $('exportPng').onclick=()=>{
   if(!state.copy){toast('还没有生成的方案，请先点「生成海报方案」');return;}  // 未生成时给出明确提示，不再静默
   syncFromDOM();
@@ -1025,7 +1026,7 @@ function exportRecord(id){
   const url=URL.createObjectURL(blob),img=new Image();
   img.onload=()=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);
     URL.revokeObjectURL(url);cv.toBlob(png=>{const a=document.createElement('a');a.href=URL.createObjectURL(png);
-      a.download=`海报_${r.copy.title.slice(0,12)}_${r.ratio.replace(':','x')}.png`;document.body.appendChild(a);a.click();a.remove();},'image/png');};
+      a.download=`海报_${r.copy.title.slice(0,12)}_${r.ratio.replace(':','x')}_${stamp()}.png`;document.body.appendChild(a);a.click();a.remove();},'image/png');};
   img.src=url;
 }
 $('clearHistBtn').onclick=()=>{if(loadStore().length&&confirm('确定清空全部历史记录吗？此操作不可恢复。')){writeStore([]);updateBadge();renderHistory();toast('历史已清空');}};
