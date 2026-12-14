@@ -1,8 +1,11 @@
 /* 契约测试：gen_poster 工具
- * 依据约定文件 docs/tools.md 编写（不依据工具实现代码）：
+ * 依据约定文件 docs/tools.md 编写（不依据工具实现代码），覆盖其全部条目：
  *   成功 → 退出码 0，产物为 产出/ 内 .svg，根元素含画幅宽高，含「非 AI 实时生成」注明，
- *          调用记录字段 time/tool/params/result 齐全且 result 以 ok: 开头；
- *   失败 → 退出码 2，标准错误含「拒绝：<约定原因>」。
+ *          调用记录字段 time/tool/params/result 齐全且类型正确、result 以 ok: 开头；
+ *   --list → 退出码 0 并打印场景/画幅/风格清单；
+ *   失败 → 退出码 2，标准错误含「拒绝：<约定原因>」：空标题、超 30 字、画幅/风格/场景越界、
+ *          输出路径越界/非 .svg、未知参数（不接收输入文件路径）；
+ *   被拒绝的调用同样留 denied: 记录。
  * 运行：node 测试/契约.js
  */
 const { execFileSync } = require('child_process');
@@ -32,8 +35,11 @@ check('T1c 画幅宽高与约定一致（9:16 → 1080x1920）', !!m && m[1] ===
 check('T1d 产物含「非 AI 实时生成」注明', svg.includes('非 AI 实时生成') || svg.includes('示例图库'), '');
 check('T1e 产物含输入标题（不编造不串行）', svg.includes('契约测试招新'), '');
 const rec1 = tailRec();
-check('T1f 调用记录字段 time/tool/params/result 齐全且 result 以 ok: 开头',
-  ['time', 'tool', 'params', 'result'].every(k => rec1[k] !== undefined) && rec1.tool === 'gen_poster' && String(rec1.result).startsWith('ok:'), JSON.stringify(rec1).slice(0, 160));
+check('T1f 调用记录字段齐全、类型正确且 result 以 ok: 开头',
+  ['time', 'tool', 'params', 'result'].every(k => rec1[k] !== undefined)
+  && typeof rec1.time === 'string' && typeof rec1.tool === 'string' && rec1.tool === 'gen_poster'
+  && typeof rec1.params === 'object' && typeof rec1.result === 'string'
+  && rec1.result.startsWith('ok:'), JSON.stringify(rec1).slice(0, 160));
 
 // T2 失败契约：超长标题
 const r2 = run(['--style', 'guochao', '--ratio', '9:16', '--title', T35, '--out', '产出/超长.svg']);
@@ -48,6 +54,30 @@ const r4 = run(['--style', 'guochao', '--ratio', '9:16', '--title', '测试', '-
 check('T4 输出路径越界 → 退出码 2 且提示「拒绝：输出路径越界」', r4.code === 2 && r4.out.includes('拒绝：输出路径越界'), 'code=' + r4.code);
 const rec4 = tailRec();
 check('T5 被拒绝的调用同样有记录且 result 以 denied: 开头', String(rec4.result).startsWith('denied:'), JSON.stringify(rec4).slice(0, 120));
+
+// T6 --list（允许操作）
+const r6 = run(['--list']);
+check('T6 --list 退出码 0 且打印场景/画幅/风格清单', r6.code === 0 && r6.out.includes('场景:') && r6.out.includes('画幅:') && r6.out.includes('风格:'), 'code=' + r6.code + ' out=' + r6.out.slice(0, 80));
+
+// T7 失败契约：空标题
+const r7 = run(['--style', 'guochao', '--ratio', '9:16', '--out', '产出/空标题.svg']);
+check('T7 标题为空 → 退出码 2 且提示「拒绝：标题不能为空」', r7.code === 2 && r7.out.includes('拒绝：标题不能为空'), 'code=' + r7.code + ' out=' + r7.out.slice(0, 80));
+
+// T8 失败契约：风格越界
+const r8 = run(['--style', '不存在的风格', '--ratio', '9:16', '--title', '测试', '--out', '产出/风格越界.svg']);
+check('T8 风格不在登记范围 → 退出码 2 且提示「拒绝：风格不在登记范围」', r8.code === 2 && r8.out.includes('拒绝：风格不在登记范围'), 'code=' + r8.code);
+
+// T9 失败契约：场景越界
+const r9 = run(['--scene', 'lecture', '--style', 'guochao', '--ratio', '9:16', '--title', '测试', '--out', '产出/场景越界.svg']);
+check('T9 场景非 club → 退出码 2 且提示「拒绝：场景不在登记范围」', r9.code === 2 && r9.out.includes('拒绝：场景不在登记范围'), 'code=' + r9.code);
+
+// T10 失败契约：扩展名非 .svg
+const r10 = run(['--style', 'guochao', '--ratio', '9:16', '--title', '测试', '--out', '产出/扩展名.png']);
+check('T10 非 .svg 扩展名 → 退出码 2 且提示「拒绝：输出路径越界」', r10.code === 2 && r10.out.includes('拒绝：输出路径越界'), 'code=' + r10.code);
+
+// T11 失败契约：未知参数（不接收输入文件路径）
+const r11 = run(['--style', 'guochao', '--ratio', '9:16', '--title', '测试', '--out', '产出/未知参数.svg', '--infile', '秘密.txt']);
+check('T11 未知参数（输入文件路径）→ 退出码 2 且提示「拒绝：不支持的参数」', r11.code === 2 && r11.out.includes('拒绝：不支持的参数'), 'code=' + r11.code + ' out=' + r11.out.slice(0, 80));
 
 let fail = 0;
 for (const [name, pass, detail] of results) { console.log((pass ? 'PASS ' : 'FAIL ') + name + (pass ? '' : '  ← ' + String(detail).slice(0, 160))); if (!pass) fail++; }

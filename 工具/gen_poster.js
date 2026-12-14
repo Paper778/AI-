@@ -32,9 +32,13 @@ function record(params, result) {
 function deny(reason, params) { console.error('拒绝：' + reason); record(params, 'denied:' + reason); process.exit(2); }
 
 const a = args(process.argv.slice(2));
-const brief = { scene: a.scene || 'club', style: a.style || '', ratio: a.ratio || '', title: a.title || '', out: a.out || '', list: !!a.list };
+const KNOWN = ['scene', 'style', 'ratio', 'title', 'time', 'place', 'slogan', 'target', 'out', 'list'];
+const unknown = Object.keys(a).filter((k) => !KNOWN.includes(k));
+const brief = { scene: a.scene || 'club', style: a.style || '', ratio: a.ratio || '', title: a.title || '', out: a.out || '', list: ('list' in a) };
 
-if (a.list) {
+if (unknown.length) deny('不支持的参数：' + unknown.join('、') + '（工具不接收输入文件路径等未知参数）', brief);
+
+if ('list' in a) {
   console.log('场景: ' + ALLOWED.scene.join(', '));
   console.log('画幅: ' + ALLOWED.ratio.join(', '));
   console.log('风格: ' + ALLOWED.style.join(', '));
