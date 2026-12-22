@@ -53,23 +53,38 @@ nav.tabs button.active .badge{background:#fff;color:var(--ink)}
 .page.active{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-/* ============ 引导页（奶娃主题） ============ */
-.hero{text-align:center;padding:30px 16px 42px;background:linear-gradient(180deg,#FFF4F0,#FFFFFF);border:1px solid #FFE3DA;border-radius:20px;box-shadow:var(--shadow-sm)}
-.hero-art{position:relative;display:inline-block;margin-bottom:12px}
-.hero-art svg{filter:drop-shadow(0 6px 14px rgba(0,0,0,.08))}
-.bubble{position:absolute;font-size:26px;animation:bob 2.6s ease-in-out infinite;pointer-events:none}
-.bubble.b1{left:-38px;top:6px}
-.bubble.b2{right:-40px;top:30px;animation-delay:.6s}
+/* ============ 引导页（奶娃 · 毛玻璃首屏） ============ */
+html{scroll-snap-type:y proximity}
+.page{scroll-snap-align:start}
+.page-home-hero{position:relative;min-height:calc(100vh - 120px);display:flex;align-items:center;justify-content:center;padding:20px 16px 36px;overflow:hidden}
+.bg-blobs{position:absolute;inset:0;pointer-events:none;z-index:0}
+.blob{position:absolute;border-radius:50%;filter:blur(56px);opacity:.6;animation:drift 18s ease-in-out infinite}
+.blob.b1{width:320px;height:320px;background:radial-gradient(circle,#FFD6E0,transparent 70%);top:-80px;left:-60px}
+.blob.b2{width:360px;height:360px;background:radial-gradient(circle,#FFE9B8,transparent 70%);bottom:-100px;right:-80px;animation-delay:-6s}
+.blob.b3{width:260px;height:260px;background:radial-gradient(circle,#C9F0E4,transparent 70%);top:18%;right:6%;animation-delay:-12s}
+.blob.b4{width:300px;height:300px;background:radial-gradient(circle,#FFE3C8,transparent 70%);top:8%;left:26%;animation-delay:-9s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(28px,-26px) scale(1.08)}}
+.hero{position:relative;z-index:1;text-align:center;max-width:820px;width:100%;padding:26px 26px 30px;background:rgba(255,255,255,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.65);border-radius:26px;box-shadow:0 14px 44px rgba(0,0,0,.08),inset 0 1px 0 rgba(255,255,255,.65)}
+.hero-art{position:relative;display:inline-block;margin-bottom:6px;animation:float 5.5s ease-in-out infinite}
+.hero-art svg{filter:drop-shadow(0 10px 18px rgba(0,0,0,.12))}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.bubble{position:absolute;font-size:22px;animation:bob 2.8s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.12))}
+.bubble.b1{left:-36px;top:2px}
+.bubble.b2{right:-40px;top:24px;animation-delay:.6s}
 .bubble.b3{right:-16px;bottom:8px;animation-delay:1.2s}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-.hero .sec-title{font-size:28px}
-.home-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px auto 24px;max-width:760px}
-.home-step{background:#fff;border:1px solid #FFE3DA;border-radius:14px;padding:14px 12px;text-align:center}
-.home-step .step-ic{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#FFE3DA;color:#C8472E;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px;font-size:14px}
-.home-step b{display:block;font-size:14px;margin-bottom:4px}
-.home-step span{font-size:12px;color:var(--ink-2);line-height:1.55}
-.home-cta{display:inline-block;font-size:15px;padding:12px 30px}
-@media (max-width:720px){.home-steps{grid-template-columns:1fr}}
+.bubble.b4{left:-14px;bottom:14px;animation-delay:1.8s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+.hero .sec-title{font-size:26px}
+.hero .sec-desc{margin-left:auto;margin-right:auto}
+.home-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px auto 16px;max-width:740px}
+.home-step{background:rgba(255,255,255,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.75);border-radius:16px;padding:10px 8px;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.05);transition:transform .25s ease,box-shadow .25s ease}
+.home-step:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.09)}
+.home-step .step-ic{display:inline-flex;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#FFD6E0,#FFB3C1);color:#C8472E;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px;font-size:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.home-step b{display:block;font-size:13.5px;margin-bottom:3px}
+.home-step span{font-size:12px;color:var(--ink-2);line-height:1.5}
+.home-cta{display:inline-block;font-size:15px;padding:12px 30px;border-radius:999px;transition:transform .2s ease,box-shadow .2s ease}
+.home-cta:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 26px rgba(200,71,46,.32)}
+@media (max-width:720px){.home-steps{grid-template-columns:1fr}.hero{padding:22px 16px 26px}.hero .sec-title{font-size:22px}}
 .sec-title{font-family:var(--serif);font-size:25px;font-weight:700;letter-spacing:.3px;line-height:1.2}
 .sec-desc{color:var(--ink-2);font-size:13.5px;margin-top:6px;max-width:680px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
@@ -293,31 +308,48 @@ footer b{color:#E6DFD2}
 
 <!-- ============ 引导 ============ -->
 <section class="page active" id="page-home">
-  <div class="hero">
-    <div class="hero-art">
-      <svg width="150" height="150" viewBox="0 0 120 120" aria-label="奶娃吉祥物">
-        <circle cx="60" cy="64" r="50" fill="#FFE8D6"/>
-        <path d="M44 20 Q60 4 76 20 Q60 12 44 20 Z" fill="#7A4A2B"/>
-        <circle cx="20" cy="48" r="11" fill="#FFE8D6"/><circle cx="20" cy="48" r="5" fill="#FFC9B8"/>
-        <circle cx="100" cy="48" r="11" fill="#FFE8D6"/><circle cx="100" cy="48" r="5" fill="#FFC9B8"/>
-        <circle cx="45" cy="62" r="6" fill="#3A2E2A"/><circle cx="75" cy="62" r="6" fill="#3A2E2A"/>
-        <circle cx="47" cy="60" r="2.2" fill="#fff"/><circle cx="77" cy="60" r="2.2" fill="#fff"/>
-        <ellipse cx="32" cy="75" rx="8" ry="5" fill="#FFB3C1" opacity=".9"/>
-        <ellipse cx="88" cy="75" rx="8" ry="5" fill="#FFB3C1" opacity=".9"/>
-        <path d="M53 79 Q60 85 67 79" stroke="#3A2E2A" stroke-width="3" fill="none" stroke-linecap="round"/>
-      </svg>
-      <span class="bubble b1">🍼</span>
-      <span class="bubble b2">🧸</span>
-      <span class="bubble b3">⭐</span>
+  <div class="page-home-hero">
+    <div class="bg-blobs"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+    <div class="hero">
+      <div class="hero-art">
+        <svg width="130" height="130" viewBox="0 0 200 200" aria-label="奶娃吉祥物">
+          <defs>
+            <radialGradient id="nvBody" cx="42%" cy="34%" r="78%">
+              <stop offset="0%" stop-color="#FBE98A"/><stop offset="62%" stop-color="#F6D95E"/><stop offset="100%" stop-color="#EEC34B"/>
+            </radialGradient>
+            <radialGradient id="nvBelly" cx="50%" cy="28%" r="82%">
+              <stop offset="0%" stop-color="#FFF8E7"/><stop offset="100%" stop-color="#F7E9C8"/>
+            </radialGradient>
+          </defs>
+          <path d="M100 16 C58 16 42 54 42 98 C42 150 66 180 100 180 C134 180 158 150 158 98 C158 54 142 16 100 16 Z" fill="url(#nvBody)"/>
+          <path d="M60 30 Q50 12 68 16 Q64 30 60 30 Z" fill="#EEC34B"/>
+          <path d="M140 30 Q150 12 132 16 Q136 30 140 30 Z" fill="#EEC34B"/>
+          <ellipse cx="100" cy="132" rx="40" ry="32" fill="url(#nvBelly)"/>
+          <circle cx="79" cy="84" r="15" fill="#fff"/><circle cx="121" cy="84" r="15" fill="#fff"/>
+          <circle cx="82" cy="88" r="8" fill="#3A2E2A"/><circle cx="124" cy="88" r="8" fill="#3A2E2A"/>
+          <circle cx="85" cy="85" r="3" fill="#fff"/><circle cx="127" cy="85" r="3" fill="#fff"/>
+          <ellipse cx="65" cy="106" rx="10" ry="6" fill="#FFB3C1" opacity=".9"/>
+          <ellipse cx="135" cy="106" rx="10" ry="6" fill="#FFB3C1" opacity=".9"/>
+          <path d="M90 108 Q100 116 110 108" stroke="#3A2E2A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M44 122 Q28 116 32 102" stroke="#EEC34B" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <path d="M156 122 Q172 116 168 102" stroke="#EEC34B" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <ellipse cx="84" cy="181" rx="14" ry="7" fill="#EEC34B"/><ellipse cx="116" cy="181" rx="14" ry="7" fill="#EEC34B"/>
+          <path d="M76 22 L82 8 L90 18 L100 4 L110 18 L118 8 L124 22 Z" fill="#FFD166" stroke="#F5B400" stroke-width="1"/>
+        </svg>
+        <span class="bubble b1">🍼</span>
+        <span class="bubble b2">🧸</span>
+        <span class="bubble b3">⭐</span>
+        <span class="bubble b4">🍭</span>
+      </div>
+      <h2 class="sec-title serif">欢迎来到 Mondo 海报工坊</h2>
+      <p class="sec-desc">输入一句话或几个要点，一键生成文案与示例配图，还能换风格、导出海报。</p>
+      <div class="home-steps">
+        <div class="home-step"><span class="step-ic">1</span><b>选场景</b><span>招新 / 讲座 / 比赛 / 书籍 / 专辑 / 电影 / 社媒</span></div>
+        <div class="home-step"><span class="step-ic">2</span><b>填要点</b><span>标题 + 时间地点，缺的会标「待定」不编造</span></div>
+        <div class="home-step"><span class="step-ic">3</span><b>生成导出</b><span>一键生成、换风格、导出 PNG / SVG</span></div>
+      </div>
+      <button class="btn accent home-cta" onclick="go('workshop')">开始创作 →</button>
     </div>
-    <h2 class="sec-title serif">欢迎来到 Mondo 海报工坊</h2>
-    <p class="sec-desc" style="margin-left:auto;margin-right:auto">输入一句话或几个要点，一键生成文案与示例配图，还能换风格、导出海报。全程离线，数据只存本机。</p>
-    <div class="home-steps">
-      <div class="home-step"><span class="step-ic">1</span><b>选场景</b><span>招新 / 讲座 / 比赛 / 书籍 / 专辑 / 电影 / 社媒</span></div>
-      <div class="home-step"><span class="step-ic">2</span><b>填要点</b><span>标题 + 时间地点，缺的会标「待定」不编造</span></div>
-      <div class="home-step"><span class="step-ic">3</span><b>生成导出</b><span>一键生成、换风格、导出 PNG / SVG</span></div>
-    </div>
-    <button class="btn accent home-cta" onclick="go('workshop')">开始创作 →</button>
   </div>
 </section>
 
